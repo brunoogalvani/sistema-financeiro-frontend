@@ -7,18 +7,22 @@ import { Despesas } from './pages/despesas/despesas';
 export const routes: Routes = [
     {
         path: 'dashboard',
-        component: Dashboard
+        component: Dashboard,
+        data: { titulo: 'Dashboard'}
     },
     {
         path: 'categorias',
-        component: Categorias
+        component: Categorias,
+        data: { titulo: 'Categorias'}
     },
     {
         path: 'receitas',
-        component: Receitas
+        component: Receitas,
+        data: { titulo: 'Receitas'}
     },
     {
         path: 'despesas',
-        component: Despesas
+        component: Despesas,
+        data: { titulo: 'Despesas'}
     },
 ];
