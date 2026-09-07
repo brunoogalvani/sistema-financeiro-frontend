@@ -3,26 +3,45 @@ import { Dashboard } from './pages/dashboard/dashboard';
 import { Categorias } from './pages/categorias/categorias';
 import { Receitas } from './pages/receitas/receitas';
 import { Despesas } from './pages/despesas/despesas';
+import { authGuard } from '../auth.guard';
+import { Login } from './pages/login/login';
+import { AuthenticatedLayout } from './layouts/authenticated-layout/authenticated-layout';
 
 export const routes: Routes = [
     {
-        path: 'dashboard',
-        component: Dashboard,
-        data: { titulo: 'Dashboard'}
+        path: '',
+        redirectTo: 'dashboard',
+        pathMatch: 'full'
     },
     {
-        path: 'categorias',
-        component: Categorias,
-        data: { titulo: 'Categorias'}
+        path: 'login',
+        component: Login
     },
     {
-        path: 'receitas',
-        component: Receitas,
-        data: { titulo: 'Receitas'}
-    },
-    {
-        path: 'despesas',
-        component: Despesas,
-        data: { titulo: 'Despesas'}
-    },
+        path: '',
+        component: AuthenticatedLayout,
+        canActivate: [authGuard],
+        children: [
+            {
+                path: 'dashboard',
+                component: Dashboard,
+                data: { titulo: 'Dashboard' }
+            },
+            {
+                path: 'categorias',
+                component: Categorias,
+                data: { titulo: 'Categorias' }
+            },
+            {
+                path: 'receitas',
+                component: Receitas,
+                data: { titulo: 'Receitas' }
+            },
+            {
+                path: 'despesas',
+                component: Despesas,
+                data: { titulo: 'Despesas' }
+            }
+        ]
+    }
 ];
