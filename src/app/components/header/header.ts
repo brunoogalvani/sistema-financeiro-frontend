@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
+import { Auth } from '../../core/services/auth';
 
 @Component({
   selector: 'app-header',
@@ -10,9 +11,11 @@ import { filter } from 'rxjs';
 })
 export class Header {
 
+  private auth = inject(Auth);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
 
+  username = this.auth.getUsername();
   pagina = ''
 
   constructor() {
