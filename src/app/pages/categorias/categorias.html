@@ -1,5 +1,86 @@
-<div class="flex flex-col gap-3">
-    @for (categoria of categorias(); track categoria.id) {
-        <span class="bg-gray-100 p-5 rounded-2xl w-50 hover:bg-gray-200 duration-200 cursor-pointer">{{ categoria.name }}</span>
-    }
+<div>
+    <div class="flex justify-between items-center w-full">
+        <span class="text-lg">Gerencie as categorias das suas receitas e despesas.</span>
+        <button class="bg-gray-100 p-4 rounded-2xl hover:bg-gray-200 duration-300 cursor-pointer" (click)="openCreateModal()">Nova Categoria</button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 mt-10">
+        @for (category of categories(); track category.id) {
+            <div class="bg-gray-100 p-5 rounded-2xl shadow-sm flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <!-- <div class="w-4 h-4 rounded-full" [style.background-color]="category.color"></div> -->
+                    <span class="text-lg">{{ category.name }}</span>
+                </div>
+
+                <div class="flex gap-3">
+                    <button
+                        class="cursor-pointer"
+                        (click)="openEditModal(category)"
+                    >
+                        <i class="bi bi-pencil"></i>
+                    </button>
+                    <button
+                        class="cursor-pointer"
+                        (click)="deleteCategory(category.id)"
+                    >
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
+            </div>
+        }
+    </div>
 </div>
+
+@if (modalOpen()) {
+    <div class="fixed inset-0 bg-black/40 flex items-center justify-center">
+        <div class="bg-white rounded-2xl p-8 w-100">
+            <div class="flex justify-between items-center mb-6">
+                @if (editingCategoryId()) {
+                    <h2 class="text-2xl">Editar Categoria</h2>
+                } @else {
+                    <h2 class="text-2xl">Nova Categoria</h2>
+                }
+
+                <button
+                    class="cursor-pointer text-xl"
+                    (click)="closeModal()"
+                >
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <div class="flex flex-col gap-2">
+                <label for="category-name">Nome</label>
+
+                <input
+                    id="category-name"
+                    type="text"
+                    [(ngModel)]="categoryName"
+                    class="bg-gray-100 rounded-lg p-3 outline-none"
+                    placeholder="Ex.: Alimentação"
+                >
+            </div>
+
+            <div class="flex justify-end gap-3 mt-8">
+
+                <button
+                    class="px-5 py-3 rounded-xl hover:bg-gray-100 duration-200 cursor-pointer"
+                    (click)="closeModal()"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    class="bg-black text-white px-5 py-3 rounded-xl hover:bg-black/80 duration-200 cursor-pointer"
+                    (click)="saveCategory()"
+                >
+                    @if (editingCategoryId()) {
+                        Editar
+                    } @else {
+                        Salvar
+                    }
+                </button>
+            </div>
+        </div>
+    </div>
+}
