@@ -5,13 +5,13 @@ import { enviroment } from '../../environments/environment';
 interface CategoryListResponse {
   success: boolean;
   message: string;
-  data: Category[]
+  data: Category[];
 }
 
 interface CategoryResponse {
   success: boolean;
   message: string;
-  data: Category
+  data: Category;
 }
 
 export interface Category {
