@@ -1,7 +1,7 @@
 <div>
     <div class="flex justify-between items-center w-full">
         <span class="text-lg">Gerencie as categorias das suas receitas e despesas.</span>
-        <button class="bg-gray-100 p-4 rounded-2xl hover:bg-gray-200 duration-300 cursor-pointer" (click)="openCreateModal()">Nova Categoria</button>
+        <button class="bg-green-300 p-4 rounded-2xl hover:bg-green-200 duration-300 cursor-pointer" (click)="openCreateModal()">Nova Categoria</button>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 mt-10">
@@ -20,7 +20,7 @@
                         <i class="bi bi-pencil"></i>
                     </button>
                     <button
-                        class="cursor-pointer"
+                        class="cursor-pointer text-red-700"
                         (click)="deleteCategory(category.id)"
                     >
                         <i class="bi bi-trash"></i>
@@ -42,7 +42,7 @@
                 }
 
                 <button
-                    class="cursor-pointer text-xl"
+                    class="cursor-pointer text-xl duration-200 hover:text-red-700"
                     (click)="closeModal()"
                 >
                     <i class="bi bi-x-lg"></i>
@@ -71,7 +71,7 @@
                 </button>
 
                 <button
-                    class="bg-black text-white px-5 py-3 rounded-xl hover:bg-black/80 duration-200 cursor-pointer"
+                    class="bg-green-300 px-5 py-3 rounded-xl hover:bg-green-200 duration-200 cursor-pointer"
                     (click)="saveCategory()"
                 >
                     @if (editingCategoryId()) {
