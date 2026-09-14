@@ -32,24 +32,12 @@
 </div>
 
 @if (modalOpen()) {
-    <div class="fixed inset-0 bg-black/40 flex items-center justify-center">
-        <div class="bg-white rounded-2xl p-8 w-100">
-            <div class="flex justify-between items-center mb-6">
-                @if (editingCategoryId()) {
-                    <h2 class="text-2xl">Editar Categoria</h2>
-                } @else {
-                    <h2 class="text-2xl">Nova Categoria</h2>
-                }
-
-                <button
-                    class="cursor-pointer text-xl duration-200 hover:text-red-700"
-                    (click)="closeModal()"
-                >
-                    <i class="bi bi-x-lg"></i>
-                </button>
-            </div>
-
-            <div class="flex flex-col gap-2">
+    <app-modal
+        [title]="editingCategoryId() ? 'Editar Categoria' : 'Nova Categoria'"
+        [modalOpen]="modalOpen()"
+        (closeModal)="closeModal()"
+    >
+        <div class="flex flex-col gap-2">
                 <label for="category-name">Nome</label>
 
                 <input
@@ -81,6 +69,5 @@
                     }
                 </button>
             </div>
-        </div>
-    </div>
+    </app-modal>
 }

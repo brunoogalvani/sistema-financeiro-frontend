@@ -1,10 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { CategoriasService, Category } from '../../core/services/categorias.service';
 import { FormsModule } from '@angular/forms';
+import { Modal } from '../../components/modal/modal';
 
 @Component({
   selector: 'app-categorias',
-  imports: [FormsModule],
+  imports: [FormsModule, Modal],
   templateUrl: './categorias.html',
   styleUrl: './categorias.css',
 })
@@ -82,7 +83,7 @@ export class Categorias {
 
   deleteCategory(id: string) {
     this.categoryService.deleteCategory(id).subscribe({
-      next: (response) => {
+      next: () => {
         this.categories.update(
           categories => categories.filter(category => category.id !== id)
         );

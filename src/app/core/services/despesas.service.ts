@@ -2,6 +2,12 @@ import { inject, Injectable } from '@angular/core';
 import { enviroment } from '../../environments/environment';
 import { HttpClient } from '@angular/common/http';
 
+interface MonthListResponse {
+  success: boolean;
+  message: string;
+  data: string[];
+}
+
 interface ExpenseListResponse {
   success: boolean;
   message: string;
@@ -14,7 +20,7 @@ interface ExpenseResponse {
   data: Expense;
 }
 
-interface Expense {
+export interface Expense {
   id: string;
   name: string;
   price: number;
@@ -47,6 +53,10 @@ export class DespesasService {
 
   private http = inject(HttpClient);
   private apiUrl = `${enviroment.apiUrl}/expenses`;
+
+  getAvailableMonths() {
+    return this.http.get<MonthListResponse>(`${this.apiUrl}/months`);
+  }
 
   //month = 2026-07
   getExpenses(month?: string) {
