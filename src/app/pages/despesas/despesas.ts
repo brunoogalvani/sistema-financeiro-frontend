@@ -21,10 +21,11 @@ export class Despesas {
 
   modalOpen = signal<'CREATE' | 'EDIT' | 'DELETE' | null>(null);
   selectedExpense = signal<Expense | null>(null);
-  deleteType = signal<'SINGLE' | 'ALL_INSTALLMENTS' | null>(null);
+  operationType = signal<'SINGLE' | 'ALL_INSTALLMENTS' | null>(null);
 
   expenseName = '';
   expensePrice = 0;
+  expenseInstallmentTotalPrice = 0;
   expenseCategory = '';
   expenseDate = '';
   expenseType: 'SINGLE' | 'INSTALLMENT' = 'SINGLE';
@@ -39,30 +40,50 @@ export class Despesas {
     this.expenseInstallments = 2;
 
     this.modalOpen.set('CREATE');
-
-    this.categoryService.getCategories().subscribe({
-      next: (response) => {
-        this.categories.set(response.data);
-      },
-      error: (error) => {
-        console.log(error)
-      }
-    })
   }
 
   openEditModal(expense: Expense) {
     this.selectedExpense.set(expense);
+    this.expenseName = expense.name;
+    this.expensePrice = expense.price;
+    this.expenseInstallmentTotalPrice = expense.installmentTotalPrice ?? 0;
+    
+    const category = this.categories().find(category => category.name === expense.categoryName);
+    this.expenseCategory = category?.id ?? '';
+    
+    this.expenseDate = expense.date;
+    this.expenseInstallments = expense.totalInstallments ?? 2;
+
+    this.operationType.set('SINGLE');
     this.modalOpen.set('EDIT');
   }
 
   openDeleteModal(expense: Expense) {
-    this.deleteType.set(expense.installmentGroupId ? null : 'SINGLE');
+    this.operationType.set(expense.installmentGroupId ? null : 'SINGLE');
     this.selectedExpense.set(expense);
     this.modalOpen.set('DELETE');
   }
 
   closeModal() {
+    this.operationType.set(null);
     this.modalOpen.set(null);
+  }
+
+  formatDate(dateInput: string) {
+    const [year, month, date] = dateInput.split('-');
+    const formattedDate = new Date(Number(year), Number(month) - 1, Number(date)).toLocaleDateString('pt-BR');
+
+    return formattedDate;
+  }
+
+  formatMonth(month: string) {
+    const [year, monthNumber] = month.split('-');
+    const date = new Date(Number(year), Number(monthNumber) - 1).toLocaleDateString('pt-BR', {
+      month: 'long',
+      year: 'numeric'
+    });
+
+    return date.charAt(0).toUpperCase() + date.slice(1);
   }
 
   isExpenseValid() {
@@ -85,6 +106,7 @@ export class Despesas {
     
     this.selectedMonth.set(currentMonth);
     this.loadAvailableMonths();
+    this.loadCategories();
   }
 
   loadAvailableMonths() {
@@ -106,6 +128,17 @@ export class Despesas {
         console.log(error);
       }
     })
+  }
+
+  loadCategories() {
+    this.categoryService.getCategories().subscribe({
+      next: (response) => {
+        this.categories.set(response.data);
+      },
+      error: (error) => {
+        console.log(error);
+      }
+    });
   }
 
   loadExpenses(month: string) {
@@ -164,9 +197,47 @@ export class Despesas {
     }
   }
 
+  editExpense() {
+    const expense = this.selectedExpense();
+    const operationType = this.operationType();
+
+    if (!expense || !operationType || !this.expenseCategory) {
+      return;
+    }
+
+    if (operationType === 'SINGLE') {
+      this.expenseService.editExpense(expense.id, this.expenseName, this.expensePrice, this.expenseCategory, this.expenseDate).subscribe({
+        next: () => {
+          this.closeModal();
+          this.loadAvailableMonths();
+        },
+        error: (error) => {
+          console.log(error);
+        }
+      })
+
+      return;
+    }
+    
+    if (!expense.installmentGroupId) {
+      return
+    }
+    
+    this.expenseService.editInstallment(expense.installmentGroupId, this.expenseName, this.expenseInstallmentTotalPrice, this.expenseCategory, this.expenseDate, this.expenseInstallments).subscribe({
+      next: () => {
+        this.closeModal();
+        this.loadAvailableMonths();
+      },
+      error: (error) => {
+        console.log(error);
+      }
+    })
+    
+  }
+
   confirmDelete() {
     const expense = this.selectedExpense();
-    const type = this.deleteType();
+    const type = this.operationType();
 
     if (!expense || !type) {
       return;
@@ -179,8 +250,8 @@ export class Despesas {
     }
   }
 
-  deleteExpense(id: string, deleteType: 'SINGLE' | 'ALL_INSTALLMENTS') {
-    if (deleteType === 'SINGLE') {
+  deleteExpense(id: string, operationType: 'SINGLE' | 'ALL_INSTALLMENTS') {
+    if (operationType === 'SINGLE') {
       this.expenseService.deleteExpense(id).subscribe({
         next: () => {
           this.closeModal();

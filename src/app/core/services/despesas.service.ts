@@ -26,9 +26,10 @@ export interface Expense {
   price: number;
   categoryName: string;
   date: string;
-  installmentGroupId: string | null,
+  installmentGroupId: string | null;
   installmentNumber: number | null;
   totalInstallments: number | null;
+  installmentTotalPrice: number | null;
 }
 
 interface InstallmentResponse {
@@ -43,8 +44,6 @@ interface Installment {
   totalInstallments: number;
   installments: Expense[];
 }
-
-
 
 @Injectable({
   providedIn: 'root',
