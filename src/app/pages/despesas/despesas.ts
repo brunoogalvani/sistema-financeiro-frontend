@@ -232,7 +232,6 @@ export class Despesas {
         console.log(error);
       }
     })
-    
   }
 
   confirmDelete() {

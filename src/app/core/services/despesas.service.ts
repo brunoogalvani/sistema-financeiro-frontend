@@ -57,7 +57,6 @@ export class DespesasService {
     return this.http.get<MonthListResponse>(`${this.apiUrl}/months`);
   }
 
-  //month = 2026-07
   getExpenses(month?: string) {
     if (month) {
       return this.http.get<ExpenseListResponse>(`${this.apiUrl}?month=${month}`);
