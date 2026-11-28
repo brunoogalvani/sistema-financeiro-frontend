@@ -115,8 +115,11 @@ export class Despesas {
   }
 
   loadAvailableMonths() {
+    const previousMonth = this.selectedMonth();
+    const sharedMonth = this.sharedMonthService.selectedMonth();
+
     this.expenseService.getAvailableMonths().subscribe({
-      next: (response) => {
+      next: response => {
         const currentDate = new Date();
         const currentMonth = `${currentDate.getFullYear()}-${String(currentDate.getMonth() + 1).padStart(2, '0')}`;
 
@@ -126,21 +129,18 @@ export class Despesas {
 
         this.months.set(months);
 
-        // Verifica se existe um mês compartilhado pelo Dashboard
-        const sharedMonth = this.sharedMonthService.selectedMonth();
+        const monthToLoad =
+          previousMonth && months.includes(previousMonth)
+            ? previousMonth
+            : sharedMonth && months.includes(sharedMonth)
+              ? sharedMonth
+              : currentMonth;
 
-        const initialMonth = sharedMonth && months.includes(sharedMonth)
-          ? sharedMonth
-          : currentMonth;
-
-        // Limpa o mês compartilhado após utilizá-lo
         this.sharedMonthService.clearMonth();
 
-        this.loadExpenses(initialMonth);
+        this.loadExpenses(monthToLoad);
       },
-      error: (error) => {
-        console.log(error);
-      }
+      error: error => console.log(error)
     });
   }
 

@@ -52,11 +52,11 @@
         </p>
     </div>
 
-    <div class="mt-10 overflow-x-auto">
+    <div class="mt-10 max-h-[60vh] overflow-auto rounded-xl scrollbar-gutter-stable">
 
         <table class="w-full table-fixed">
 
-            <thead>
+            <thead class="sticky top-0 z-10 bg-white">
                 <tr class="border-b border-gray-200 text-left">
                     <th class="w-[30%] p-4">Descrição</th>
                     <th class="w-[20%] p-4">Categoria</th>
@@ -105,7 +105,7 @@
                         </td>
 
                         <td class="p-4 text-right">
-                            R$ {{ expense.price | number:'1.2-2' }}
+                            {{ expense.price | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
                         </td>
 
                         <td class="p-4">
