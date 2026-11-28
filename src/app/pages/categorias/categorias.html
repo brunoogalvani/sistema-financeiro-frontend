@@ -1,5 +1,5 @@
-<div>
-    <div class="flex justify-between items-start w-full">
+<div class="flex flex-col gap-8">
+    <div class="flex justify-between items-start w-full min-h-11">
         <span class="text-lg">Gerencie as categorias das suas receitas e despesas.</span>
         <button
             (click)="openCreateModal()"
@@ -9,11 +9,10 @@
         </button>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 mt-10">
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
         @for (category of categories(); track category.id) {
             <div class="bg-gray-100 p-5 rounded-2xl shadow-sm flex justify-between items-center">
                 <div class="flex items-center gap-3">
-                    <!-- <div class="w-4 h-4 rounded-full" [style.background-color]="category.color"></div> -->
                     <span class="text-lg">{{ category.name }}</span>
                 </div>
 

@@ -1,5 +1,5 @@
 import { Component, inject, signal, computed } from '@angular/core';
-import { CurrencyPipe, DecimalPipe } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import { DespesasService, Expense } from '../../core/services/despesas.service';
 import { FormsModule } from '@angular/forms';
 import { Modal } from '../../components/modal/modal';
@@ -8,7 +8,7 @@ import { SharedMonthService } from '../../core/services/shared-month.service';
 
 @Component({
   selector: 'app-despesas',
-  imports: [FormsModule, Modal, CurrencyPipe, DecimalPipe],
+  imports: [FormsModule, Modal, CurrencyPipe],
   templateUrl: './despesas.html',
   styleUrl: './despesas.css',
 })
