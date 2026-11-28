@@ -1,22 +1,30 @@
 <div>
-    <div class="flex justify-between items-center w-full">
+    <div class="flex justify-between items-start w-full">
         <span class="text-lg">Gerencie as suas despesas.</span>
 
-        <div class="flex items-center gap-4">
+        <div class="flex items-start gap-4">
 
-            <div class="flex items-center gap-2 bg-gray-100 rounded-xl p-1.5">
+            <div class="flex items-center gap-3 bg-white border border-gray-200 rounded-xl p-1.5">
                 <button
-                    class="w-8 h-8 flex items-center justify-center rounded-xl hover:bg-gray-200 duration-200 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+                    type="button"
+                    class="w-8 h-8 flex items-center justify-center rounded-lg
+                        text-gray-500 hover:bg-gray-100 transition cursor-pointer
+                        disabled:opacity-30 disabled:cursor-not-allowed"
                     [disabled]="!canChangeMonth(-1)"
                     (click)="changeMonth(-1)"
                 >
                     <i class="bi bi-chevron-left"></i>
                 </button>
-                <span class="min-w-36 text-center font-medium">
+
+                <span class="text-sm font-semibold text-gray-700 min-w-32 text-center">
                     {{ formatMonth(selectedMonth()) }}
                 </span>
+
                 <button
-                    class="w-8 h-8 flex items-center justify-center rounded-xl hover:bg-gray-200 duration-200 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+                    type="button"
+                    class="w-8 h-8 flex items-center justify-center rounded-lg
+                        text-gray-500 hover:bg-gray-100 transition cursor-pointer
+                        disabled:opacity-30 disabled:cursor-not-allowed"
                     [disabled]="!canChangeMonth(1)"
                     (click)="changeMonth(1)"
                 >
@@ -40,7 +48,7 @@
         </span>
 
         <p class="text-3xl font-semibold mt-2">
-            {{ totalExpenses() | currency:'BRL' }}
+            {{ totalExpenses() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
         </p>
     </div>
 
@@ -213,7 +221,7 @@
             </button>
 
             <button
-                class="bg-green-300 px-5 py-3 rounded-xl hover:bg-green-200 duration-200 cursor-pointer disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed"
+                class="bg-green-600 text-white px-5 py-3 rounded-xl hover:bg-green-700 duration-200 cursor-pointer disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed"
                 [disabled]="!isExpenseValid()"
                 (click)="createExpense()"
             >
@@ -330,7 +338,7 @@
             </button>
 
             <button
-                class="bg-green-300 px-5 py-3 rounded-xl hover:bg-green-200 duration-200 cursor-pointer disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed"
+                class="bg-green-600 text-white px-5 py-3 rounded-xl hover:bg-green-700 duration-200 cursor-pointer disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed"
                 [disabled]="!isExpenseValid()"
                 (click)="editExpense()"
             >

@@ -1,6 +1,6 @@
 <div>
     <!-- CABEÇALHO -->
-    <div class="flex justify-between items-center w-full">
+    <div class="flex justify-between items-start w-full">
         <span class="text-lg">Gerencie suas fontes de renda.</span>
 
         <button
@@ -24,7 +24,7 @@
             </div>
 
             <p class="text-3xl font-semibold mt-2">
-                {{ totalReceitasAtivas() | currency:'BRL':'symbol':'1.2-2' }}
+                {{ totalReceitasAtivas() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
             </p>
         </div>
 
@@ -179,7 +179,7 @@
             </button>
 
             <button
-                class="bg-green-300 px-5 py-3 rounded-xl hover:bg-green-200 duration-200 cursor-pointer disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed"
+                class="bg-green-600 text-white px-5 py-3 rounded-xl hover:bg-green-700 duration-200 cursor-pointer disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed"
                 [disabled]="!isIncomeValid()"
                 (click)="salvarReceita()"
             >
@@ -241,7 +241,7 @@
             </button>
 
             <button
-                class="bg-green-300 px-5 py-3 rounded-xl hover:bg-green-200 duration-200 cursor-pointer disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed"
+                class="bg-green-600 text-white px-5 py-3 rounded-xl hover:bg-green-700 duration-200 cursor-pointer disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed"
                 [disabled]="!isIncomeValid()"
                 (click)="salvarReceita()"
             >

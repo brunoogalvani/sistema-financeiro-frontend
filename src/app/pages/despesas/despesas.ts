@@ -4,6 +4,7 @@ import { DespesasService, Expense } from '../../core/services/despesas.service';
 import { FormsModule } from '@angular/forms';
 import { Modal } from '../../components/modal/modal';
 import { CategoriasService, Category } from '../../core/services/categorias.service';
+import { SharedMonthService } from '../../core/services/shared-month.service';
 
 @Component({
   selector: 'app-despesas',
@@ -15,6 +16,7 @@ export class Despesas {
 
   private categoryService = inject(CategoriasService);
   private expenseService = inject(DespesasService);
+  private sharedMonthService = inject(SharedMonthService);
   months = signal<string[]>([]);
   selectedMonth = signal<string>('');
   expenses = signal<Expense[]>([]);
@@ -108,10 +110,6 @@ export class Despesas {
   }
 
   ngOnInit() {
-    const currentDate = new Date();
-    const currentMonth = `${currentDate.getFullYear()}-${String(currentDate.getMonth() + 1).padStart(2, '0')}`;
-    
-    this.selectedMonth.set(currentMonth);
     this.loadAvailableMonths();
     this.loadCategories();
   }
@@ -122,19 +120,28 @@ export class Despesas {
         const currentDate = new Date();
         const currentMonth = `${currentDate.getFullYear()}-${String(currentDate.getMonth() + 1).padStart(2, '0')}`;
 
-        const months = response.data.includes(currentMonth) ? response.data : [currentMonth, ...response.data];
+        const months = response.data.includes(currentMonth)
+          ? response.data
+          : [currentMonth, ...response.data];
+
         this.months.set(months);
 
-        if (!months.includes(this.selectedMonth())) {
-          this.loadExpenses(currentMonth);
-        } else {
-          this.loadExpenses(this.selectedMonth());
-        }
+        // Verifica se existe um mês compartilhado pelo Dashboard
+        const sharedMonth = this.sharedMonthService.selectedMonth();
+
+        const initialMonth = sharedMonth && months.includes(sharedMonth)
+          ? sharedMonth
+          : currentMonth;
+
+        // Limpa o mês compartilhado após utilizá-lo
+        this.sharedMonthService.clearMonth();
+
+        this.loadExpenses(initialMonth);
       },
       error: (error) => {
         console.log(error);
       }
-    })
+    });
   }
 
   loadCategories() {
@@ -153,7 +160,7 @@ export class Despesas {
 
     this.expenseService.getExpenses(month).subscribe({
       next: (response) => {
-        this.expenses.set(response.data);
+        this.expenses.set(response.data.reverse());
       },
       error: (error) => {
         console.log(error);

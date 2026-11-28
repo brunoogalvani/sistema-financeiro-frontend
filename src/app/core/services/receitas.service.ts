@@ -15,7 +15,7 @@ interface IncomeListResponse {
   data: Income[];
 }
 
-interface Income {
+export interface Income {
   id: string;
   amount: number;
   startDate: string;

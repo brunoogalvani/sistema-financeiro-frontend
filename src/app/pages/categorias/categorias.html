@@ -1,5 +1,5 @@
 <div>
-    <div class="flex justify-between items-center w-full">
+    <div class="flex justify-between items-start w-full">
         <span class="text-lg">Gerencie as categorias das suas receitas e despesas.</span>
         <button
             (click)="openCreateModal()"
@@ -64,7 +64,7 @@
                 </button>
 
                 <button
-                    class="bg-green-300 px-5 py-3 rounded-xl hover:bg-green-200 duration-200 cursor-pointer"
+                    class="bg-green-600 text-white px-5 py-3 rounded-xl hover:bg-green-700 duration-200 cursor-pointer"
                     (click)="saveCategory()"
                 >
                     @if (editingCategoryId()) {
