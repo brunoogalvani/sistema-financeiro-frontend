@@ -16,6 +16,7 @@ interface IncomeListResponse {
 }
 
 interface Income {
+  id: string;
   amount: number;
   startDate: string;
   endDate: string | null;
