@@ -1,4 +1,5 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, computed } from '@angular/core';
+import { CurrencyPipe, DecimalPipe } from '@angular/common';
 import { DespesasService, Expense } from '../../core/services/despesas.service';
 import { FormsModule } from '@angular/forms';
 import { Modal } from '../../components/modal/modal';
@@ -6,7 +7,7 @@ import { CategoriasService, Category } from '../../core/services/categorias.serv
 
 @Component({
   selector: 'app-despesas',
-  imports: [FormsModule, Modal],
+  imports: [FormsModule, Modal, CurrencyPipe, DecimalPipe],
   templateUrl: './despesas.html',
   styleUrl: './despesas.css',
 })
@@ -30,6 +31,12 @@ export class Despesas {
   expenseDate = '';
   expenseType: 'SINGLE' | 'INSTALLMENT' = 'SINGLE';
   expenseInstallments = 2;
+  totalExpenses = computed(() =>
+    this.expenses().reduce(
+      (total, expense) => total + expense.price,
+      0
+    )
+  );
 
   openCreateModal() {
     this.expenseName = '';
@@ -152,6 +159,28 @@ export class Despesas {
         console.log(error);
       }
     })
+  }
+
+  canChangeMonth(direction: -1 | 1): boolean {
+    const months = this.months().slice().sort();
+    const currentIndex = months.indexOf(this.selectedMonth());
+
+    const nextIndex = currentIndex + direction;
+
+    return nextIndex >= 0 && nextIndex < months.length;
+  }
+
+  changeMonth(direction: -1 | 1) {
+    const months = this.months().slice().sort();
+    const currentIndex = months.indexOf(this.selectedMonth());
+
+    const nextIndex = currentIndex + direction;
+
+    if (nextIndex < 0 || nextIndex >= months.length) {
+      return;
+    }
+
+    this.loadExpenses(months[nextIndex]);
   }
 
   createExpense() {

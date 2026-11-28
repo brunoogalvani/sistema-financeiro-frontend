@@ -4,17 +4,25 @@
 
         <div class="flex items-center gap-4">
 
-            <select
-                class="bg-gray-100 p-4 rounded-2xl outline-none cursor-pointer"
-                [ngModel]="selectedMonth()"
-                (ngModelChange)="loadExpenses($event)"
-            >
-                @for (month of months(); track month) {
-                    <option [value]="month">
-                        {{ formatMonth(month) }}
-                    </option>
-                }
-            </select>
+            <div class="flex items-center gap-3 bg-gray-100 rounded-2xl p-2">
+                <button
+                    class="w-9 h-9 flex items-center justify-center rounded-xl hover:bg-gray-200 duration-200 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+                    [disabled]="!canChangeMonth(-1)"
+                    (click)="changeMonth(-1)"
+                >
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+                <span class="min-w-36 text-center font-medium">
+                    {{ formatMonth(selectedMonth()) }}
+                </span>
+                <button
+                    class="w-9 h-9 flex items-center justify-center rounded-xl hover:bg-gray-200 duration-200 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+                    [disabled]="!canChangeMonth(1)"
+                    (click)="changeMonth(1)"
+                >
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
 
             <button
                 class="bg-green-300 p-4 rounded-2xl hover:bg-green-200 duration-300 cursor-pointer"
@@ -24,6 +32,16 @@
             </button>
 
         </div>
+    </div>
+
+    <div class="mt-8 bg-gray-100 rounded-2xl p-6 w-fit">
+        <span class="text-gray-500 text-sm font-medium">
+            TOTAL DE DESPESAS DO MÊS
+        </span>
+
+        <p class="text-3xl font-semibold mt-2">
+            {{ totalExpenses() | currency:'BRL' }}
+        </p>
     </div>
 
     <div class="mt-10 overflow-x-auto">
@@ -46,7 +64,10 @@
                 @if (expenses().length === 0) {
                     <tr>
                         <td colspan="6" class="p-10 text-center">
-                            Não há nenhuma despesa no mês {{ selectedMonth().split('-')[1] }} de {{ selectedMonth().split('-')[0] }}
+                            Não há nenhuma despesa no mês
+                            {{ selectedMonth().split('-')[1] }}
+                            de
+                            {{ selectedMonth().split('-')[0] }}
                         </td>
                     </tr>
                 }
@@ -76,16 +97,22 @@
                         </td>
 
                         <td class="p-4 text-right">
-                            R$ {{ expense.price }}
+                            R$ {{ expense.price | number:'1.2-2' }}
                         </td>
 
                         <td class="p-4">
                             <div class="flex gap-3 justify-end">
-                                <button class="cursor-pointer" (click)="openEditModal(expense)">
+                                <button
+                                    class="cursor-pointer"
+                                    (click)="openEditModal(expense)"
+                                >
                                     <i class="bi bi-pencil"></i>
                                 </button>
 
-                                <button class="cursor-pointer text-red-700" (click)="openDeleteModal(expense)">
+                                <button
+                                    class="cursor-pointer text-red-700"
+                                    (click)="openDeleteModal(expense)"
+                                >
                                     <i class="bi bi-trash"></i>
                                 </button>
                             </div>
@@ -108,27 +135,142 @@
         [modalOpen]="true"
         (closeModal)="closeModal()"
     >
-            <div class="flex flex-col gap-3 mt-6">
-                <label for="expense-type">Tipo de despesa</label>
+        <div class="flex flex-col gap-3 mt-6">
+
+            <label for="expense-type">Tipo de despesa</label>
+            <select
+                id="expense-type"
+                [(ngModel)]="expenseType"
+                class="bg-gray-100 rounded-lg p-3 outline-none"
+            >
+                <option value="SINGLE">Compra única</option>
+                <option value="INSTALLMENT">Parcelada</option>
+            </select>
+
+            <label for="expense-name">Nome</label>
+            <input
+                id="expense-name"
+                type="text"
+                [(ngModel)]="expenseName"
+                class="bg-gray-100 rounded-lg p-3 outline-none"
+                placeholder="Ex.: Netflix"
+            >
+
+            <label for="expense-price">Valor</label>
+            <input
+                id="expense-price"
+                type="number"
+                [(ngModel)]="expensePrice"
+                class="bg-gray-100 rounded-lg p-3 outline-none"
+                placeholder="Ex.: 59,99"
+            >
+
+            <label for="expense-category">Categoria</label>
+            <select
+                id="expense-category"
+                [(ngModel)]="expenseCategory"
+                class="bg-gray-100 rounded-lg p-3 outline-none"
+            >
+                <option value="" disabled>Selecione uma categoria</option>
+
+                @for (category of categories(); track category.id) {
+                    <option [value]="category.id">
+                        {{ category.name }}
+                    </option>
+                }
+            </select>
+
+            @if (expenseType === 'INSTALLMENT') {
+
+                <label for="expense-installments">Número de parcelas</label>
+
+                <input
+                    id="expense-installments"
+                    type="number"
+                    min="2"
+                    [(ngModel)]="expenseInstallments"
+                    class="bg-gray-100 rounded-lg p-3 outline-none"
+                    placeholder="Ex.: 12"
+                >
+
+            }
+
+            <label for="expense-date">Data da despesa</label>
+            <input
+                id="expense-date"
+                type="date"
+                [(ngModel)]="expenseDate"
+                class="bg-gray-100 rounded-lg p-3 outline-none"
+            >
+        </div>
+
+        <div class="flex justify-end gap-3 mt-8">
+            <button
+                class="px-5 py-3 rounded-xl hover:bg-gray-100 duration-200 cursor-pointer"
+                (click)="closeModal()"
+            >
+                Cancelar
+            </button>
+
+            <button
+                class="bg-green-300 px-5 py-3 rounded-xl hover:bg-green-200 duration-200 cursor-pointer disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed"
+                [disabled]="!isExpenseValid()"
+                (click)="createExpense()"
+            >
+                Salvar
+            </button>
+        </div>
+    </app-modal>
+} @else if (modalOpen() === 'EDIT') {
+    <app-modal
+        title="Editar Despesa"
+        [modalOpen]="true"
+        (closeModal)="closeModal()"
+    >
+        <div class="flex flex-col gap-3 mt-6">
+
+            @if (selectedExpense()?.installmentGroupId) {
+
+                <label for="expense-type">O quê deseja alterar?</label>
+
                 <select
                     id="expense-type"
-                    [(ngModel)]="expenseType"
+                    [ngModel]="operationType()"
+                    (ngModelChange)="operationType.set($event)"
                     class="bg-gray-100 rounded-lg p-3 outline-none"
                 >
-                    <option value="SINGLE">Compra única</option>
-                    <option value="INSTALLMENT">Parcelada</option>
+                    <option value="SINGLE">Apenas esta parcela</option>
+                    <option value="ALL_INSTALLMENTS">Todas as parcelas</option>
                 </select>
 
-                <label for="expense-name">Nome</label>
+            }
+
+            <label for="expense-name">Nome</label>
+
+            <input
+                id="expense-name"
+                type="text"
+                [(ngModel)]="expenseName"
+                class="bg-gray-100 rounded-lg p-3 outline-none"
+                placeholder="Ex.: Netflix"
+            >
+
+            @if (operationType() === 'ALL_INSTALLMENTS') {
+
+                <label for="expense-price">Valor Total</label>
+
                 <input
-                    id="expense-name"
-                    type="text"
-                    [(ngModel)]="expenseName"
+                    id="expense-price"
+                    type="number"
+                    [(ngModel)]="expenseInstallmentTotalPrice"
                     class="bg-gray-100 rounded-lg p-3 outline-none"
-                    placeholder="Ex.: Netflix"
+                    placeholder="Ex.: 59,99"
                 >
 
+            } @else {
+
                 <label for="expense-price">Valor</label>
+
                 <input
                     id="expense-price"
                     type="number"
@@ -137,171 +279,64 @@
                     placeholder="Ex.: 59,99"
                 >
 
-                <label for="expense-category">Categoria</label>
-                <select
-                    id="expense-category"
-                    [(ngModel)]="expenseCategory"
-                    class="bg-gray-100 rounded-lg p-3 outline-none"
-                >
-                    <option value="" disabled>Selecione uma categoria</option>
+            }
 
-                    @for (category of categories(); track category.id) {
-                        <option [value]="category.id">
-                            {{ category.name }}
-                        </option>
-                    }
-                </select>
+            <label for="expense-category">Categoria</label>
 
-                @if (expenseType === 'INSTALLMENT') {
+            <select
+                id="expense-category"
+                [(ngModel)]="expenseCategory"
+                class="bg-gray-100 rounded-lg p-3 outline-none"
+            >
+                <option value="" disabled>Selecione uma categoria</option>
 
-                    <label for="expense-installments">Número de parcelas</label>
-
-                    <input
-                        id="expense-installments"
-                        type="number"
-                        min="2"
-                        [(ngModel)]="expenseInstallments"
-                        class="bg-gray-100 rounded-lg p-3 outline-none"
-                        placeholder="Ex.: 12"
-                    >
-
+                @for (category of categories(); track category.id) {
+                    <option [value]="category.id">
+                        {{ category.name }}
+                    </option>
                 }
+            </select>
 
-                <label for="expense-date">Data da despesa</label>
+            @if (operationType() === 'ALL_INSTALLMENTS') {
+
+                <label for="expense-installments">Número de parcelas</label>
+
                 <input
-                    id="expense-date"
-                    type="date"
-                    [(ngModel)]="expenseDate"
+                    id="expense-installments"
+                    type="number"
+                    min="2"
+                    [(ngModel)]="expenseInstallments"
                     class="bg-gray-100 rounded-lg p-3 outline-none"
-                    placeholder="Ex.: 59,99"
-                >
-            </div>
-
-            <div class="flex justify-end gap-3 mt-8">
-                <button
-                    class="px-5 py-3 rounded-xl hover:bg-gray-100 duration-200 cursor-pointer"
-                    (click)="closeModal()"
-                >
-                    Cancelar
-                </button>
-
-                <button
-                    class="bg-green-300 px-5 py-3 rounded-xl hover:bg-green-200 duration-200 cursor-pointer disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed"
-                    [disabled]="!isExpenseValid()"
-                    (click)="createExpense()"
-                >
-                    Salvar 
-                </button>
-            </div>
-
-        
-    </app-modal>
-} @else if (modalOpen() === 'EDIT') {
-    <app-modal
-        title="Editar Despesa"
-        [modalOpen]="true"
-        (closeModal)="closeModal()"
-    >
-            <div class="flex flex-col gap-3 mt-6">
-                @if (selectedExpense()?.installmentGroupId) {
-                    <label for="expense-type">O quê deseja alterar?</label>
-                    <select
-                        id="expense-type"
-                        [(ngModel)]="operationType"
-                        class="bg-gray-100 rounded-lg p-3 outline-none"
-                    >
-                        <option value="SINGLE">Apenas esta parcela</option>
-                        <option value="ALL_INSTALLMENTS">Todas as parcelas</option>
-                    </select>
-                }
-
-                <label for="expense-name">Nome</label>
-                <input
-                    id="expense-name"
-                    type="text"
-                    [(ngModel)]="expenseName"
-                    class="bg-gray-100 rounded-lg p-3 outline-none"
-                    placeholder="Ex.: Netflix"
+                    placeholder="Ex.: 12"
                 >
 
-                @if (operationType() === 'ALL_INSTALLMENTS') {
-                    <label for="expense-price">Valor Total</label>
-                    <input
-                        id="expense-price"
-                        type="number"
-                        [(ngModel)]="expenseInstallmentTotalPrice"
-                        class="bg-gray-100 rounded-lg p-3 outline-none"
-                        placeholder="Ex.: 59,99"
-                    >
-                } @else {
-                    <label for="expense-price">Valor</label>
-                    <input
-                        id="expense-price"
-                        type="number"
-                        [(ngModel)]="expensePrice"
-                        class="bg-gray-100 rounded-lg p-3 outline-none"
-                        placeholder="Ex.: 59,99"
-                    >
-                }
+            }
 
-                <label for="expense-category">Categoria</label>
-                <select
-                    id="expense-category"
-                    [(ngModel)]="expenseCategory"
-                    class="bg-gray-100 rounded-lg p-3 outline-none"
-                >
-                    <option value="" disabled>Selecione uma categoria</option>
+            <label for="expense-date">Data da despesa</label>
+            <input
+                id="expense-date"
+                type="date"
+                [(ngModel)]="expenseDate"
+                class="bg-gray-100 rounded-lg p-3 outline-none"
+            >
+        </div>
 
-                    @for (category of categories(); track category.id) {
-                        <option [value]="category.id">
-                            {{ category.name }}
-                        </option>
-                    }
-                </select>
+        <div class="flex justify-end gap-3 mt-8">
+            <button
+                class="px-5 py-3 rounded-xl hover:bg-gray-100 duration-200 cursor-pointer"
+                (click)="closeModal()"
+            >
+                Cancelar
+            </button>
 
-                @if (operationType() === 'ALL_INSTALLMENTS') {
-
-                    <label for="expense-installments">Número de parcelas</label>
-
-                    <input
-                        id="expense-installments"
-                        type="number"
-                        min="2"
-                        [(ngModel)]="expenseInstallments"
-                        class="bg-gray-100 rounded-lg p-3 outline-none"
-                        placeholder="Ex.: 12"
-                    >
-
-                }
-
-                <label for="expense-date">Data da despesa</label>
-                <input
-                    id="expense-date"
-                    type="date"
-                    [(ngModel)]="expenseDate"
-                    class="bg-gray-100 rounded-lg p-3 outline-none"
-                    placeholder="Ex.: 59,99"
-                >
-            </div>
-
-            <div class="flex justify-end gap-3 mt-8">
-                <button
-                    class="px-5 py-3 rounded-xl hover:bg-gray-100 duration-200 cursor-pointer"
-                    (click)="closeModal()"
-                >
-                    Cancelar
-                </button>
-
-                <button
-                    class="bg-green-300 px-5 py-3 rounded-xl hover:bg-green-200 duration-200 cursor-pointer disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed"
-                    [disabled]="!isExpenseValid()"
-                    (click)="editExpense()"
-                >
-                    Editar 
-                </button>
-            </div>
-
-        
+            <button
+                class="bg-green-300 px-5 py-3 rounded-xl hover:bg-green-200 duration-200 cursor-pointer disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed"
+                [disabled]="!isExpenseValid()"
+                (click)="editExpense()"
+            >
+                Editar
+            </button>
+        </div>
     </app-modal>
 } @else if (modalOpen() === 'DELETE') {
     <app-modal
@@ -352,7 +387,7 @@
                     [disabled]="!operationType()"
                     (click)="confirmDelete()"
                 >
-                    Excluir 
+                    Excluir
                 </button>
             </div>
 
@@ -374,7 +409,7 @@
                     class="bg-red-500 px-5 py-3 rounded-xl hover:bg-red-400 duration-200 cursor-pointer"
                     (click)="confirmDelete()"
                 >
-                    Excluir 
+                    Excluir
                 </button>
             </div>
 
