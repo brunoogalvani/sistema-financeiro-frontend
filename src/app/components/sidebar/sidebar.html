@@ -1,14 +1,20 @@
 <!-- BOTÃO DE MENU MOBILE -->
-<div class="flex h-16 shrink-0 items-center border-b border-gray-200 px-4 md:hidden">
+<div class="flex h-16 shrink-0 items-center justify-between border-b border-gray-200 px-4 md:hidden">
     <button
-        type="button"
-        class="flex items-center gap-2 rounded-lg px-3 py-2 text-lg hover:bg-gray-100"
         (click)="menuAberto.set(true)"
-        aria-label="Abrir menu"
+        class="flex cursor-pointer items-center gap-2"
     >
         <i class="bi bi-list text-2xl"></i>
         <span>Menu</span>
     </button>
+
+    <div class="flex items-center justify-center gap-3 border-gray-200">
+        <i class="bi bi-wallet2"></i>
+        <span class="font-semibold text-gray-800">
+            Sistema Financeiro
+        </span>
+    </div>
+
 </div>
 
 <!-- FUNDO ESCURECIDO -->
@@ -43,20 +49,15 @@
 @if (menuAberto()) {
     <aside class="fixed inset-y-0 left-0 z-50 flex w-80 max-w-[85vw] flex-col border-r-2 border-gray-200 bg-white shadow-xl md:hidden">
 
-        <section class="flex h-16 shrink-0 items-center justify-between border-b-2 border-gray-200 px-5 text-xl">
+        <section class="flex h-16 shrink-0 items-center px-2.5">
             <button
                 type="button"
                 class="rounded-lg p-2 hover:bg-gray-100"
                 (click)="menuAberto.set(false)"
                 aria-label="Fechar menu"
             >
-                <i class="bi bi-x-lg"></i>
+                <i class="bi bi-x-lg text-xl"></i>
             </button>
-            
-            <div class="flex items-center gap-3">
-                <i class="bi bi-wallet2"></i>
-                Sistema Financeiro
-            </div>
         </section>
 
         <section class="flex flex-col gap-3 p-3">
