@@ -1,0 +1,111 @@
+<div class="flex min-h-dvh w-full flex-col items-center justify-center gap-4 px-4 py-8">
+
+    <form
+        class="flex min-h-130 w-full max-w-90 flex-col justify-evenly items-center rounded-xl bg-gray-200 p-6 shadow-[0_0px_20px_rgba(0,0,0,0.25)]"
+        (ngSubmit)="register()"
+    >
+        <h3 class="text-2xl sm:text-3xl">
+            Cadastre-se agora
+        </h3>
+
+        <div class="flex w-full max-w-[288px] flex-col gap-10">
+
+            <div class="relative">
+                <input
+                    id="nome"
+                    class="peer h-10 w-full rounded-lg bg-white text-center outline-none"
+                    type="text"
+                    placeholder=" "
+                    name="name"
+                    [(ngModel)]="name"
+                >
+                <label
+                    for="nome"
+                    class="absolute left-1/2 -translate-x-1/2 cursor-text px-1 text-black transition-all duration-300
+                        peer-focus:-top-7
+                        peer-focus:text-black
+                        peer-placeholder-shown:top-2
+                        peer-placeholder-shown:text-base
+                        peer-placeholder-shown:text-gray-500
+                        peer-not-placeholder-shown:-top-7
+                        peer-not-placeholder-shown:text-black"
+                >
+                    Nome
+                </label>
+            </div>
+
+            <div class="relative">
+                <input
+                    id="usuario"
+                    class="peer h-10 w-full rounded-lg bg-white text-center outline-none"
+                    type="text"
+                    placeholder=" "
+                    name="username"
+                    [(ngModel)]="username"
+                >
+                <label
+                    for="usuario"
+                    class="absolute left-1/2 -translate-x-1/2 cursor-text px-1 text-black transition-all duration-300
+                        peer-focus:-top-7
+                        peer-focus:text-black
+                        peer-placeholder-shown:top-2
+                        peer-placeholder-shown:text-base
+                        peer-placeholder-shown:text-gray-500
+                        peer-not-placeholder-shown:-top-7
+                        peer-not-placeholder-shown:text-black"
+                >
+                    Usuário
+                </label>
+            </div>
+
+            <div class="relative">
+                <input
+                    id="senha"
+                    class="peer h-10 w-full rounded-lg bg-white text-center outline-none"
+                    type="password"
+                    placeholder=" "
+                    name="password"
+                    [(ngModel)]="password"
+                >
+                <label
+                    for="senha"
+                    class="absolute left-1/2 -translate-x-1/2 cursor-text px-1 text-black transition-all duration-300
+                        peer-focus:-top-7
+                        peer-focus:text-black
+                        peer-placeholder-shown:top-2
+                        peer-placeholder-shown:text-base
+                        peer-placeholder-shown:text-gray-500
+                        peer-not-placeholder-shown:-top-7
+                        peer-not-placeholder-shown:text-black"
+                >
+                    Senha
+                </label>
+            </div>
+        </div>
+
+        <button
+            class="h-12 w-32 cursor-pointer rounded-lg bg-white transition duration-300 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
+            type="submit"
+            [disabled]="isLoading()"
+        >
+            {{ isLoading() ? 'Cadastrando...' : 'Cadastrar' }}
+        </button>
+
+        <p class="text-sm text-gray-600">
+            Já possui uma conta?
+
+            <a
+                routerLink="/login"
+                class="font-semibold text-blue-700 hover:text-blue-900 hover:underline transition"
+            >
+                Faça login
+            </a>
+        </p>
+    </form>
+
+    @if (errorMessage()) {
+        <p class="w-full max-w-90 rounded-2xl bg-red-200 p-4 text-center text-sm text-red-500 shadow-[0_0px_15px_rgba(255,0,0,0.25)]">
+            {{ errorMessage() }}
+        </p>
+    }
+</div>

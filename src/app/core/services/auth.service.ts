@@ -10,6 +10,17 @@ interface LoginResponse {
   }
 }
 
+interface RegisterResponse {
+  success: boolean;
+  message: string;
+  data: {
+    id: string;
+    name: string;
+    username: string;
+    role: string;
+  }
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -32,6 +43,14 @@ export class AuthService {
 
   login(username: string, password: string) {
     return this.http.post<LoginResponse>(`${this.apiUrl}/login`, {
+      username,
+      password
+    });
+  }
+
+  register(name: string, username: string, password: string) {
+    return this.http.post<RegisterResponse>(`${this.apiUrl}/register`, {
+      name,
       username,
       password
     });

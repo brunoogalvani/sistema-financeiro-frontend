@@ -1,11 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { AuthService } from '../../core/services/auth.service';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-login',
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
@@ -17,22 +17,28 @@ export class Login {
   username = '';
   password = '';
   errorMessage = signal('');
+  isLoading = signal(false);
 
   login() {
-    
+    this.isLoading.set(true);
+    this.errorMessage.set('');
+
     this.auth.login(this.username, this.password).subscribe({
       next: (response) => {
-        
+
         localStorage.setItem('access_token', response.data.token);
         this.router.navigate(['/dashboard']);
+
       },
       error: (error) => {
 
         this.errorMessage.set(
-          error.error.message || 'Erro ao realizar login'
+          error.error?.message || 'Erro ao realizar login'
         );
+
+        this.isLoading.set(false);
       }
-    })
+    });
   }
 
 }

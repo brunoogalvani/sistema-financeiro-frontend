@@ -6,6 +6,7 @@ import { Despesas } from './pages/despesas/despesas';
 import { authGuard } from '../auth.guard';
 import { Login } from './pages/login/login';
 import { AuthenticatedLayout } from './layouts/authenticated-layout/authenticated-layout';
+import { Register } from './pages/register/register';
 
 export const routes: Routes = [
     {
@@ -16,6 +17,10 @@ export const routes: Routes = [
     {
         path: 'login',
         component: Login
+    },
+    {
+        path: 'register',
+        component: Register
     },
     {
         path: '',

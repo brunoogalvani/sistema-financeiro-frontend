@@ -21,7 +21,14 @@
                 >
                 <label
                     for="usuario"
-                    class="absolute left-1/2 -translate-x-1/2 cursor-text px-1 text-black transition-all duration-300 peer-focus:-top-7 peer-focus:text-black peer-placeholder-shown:top-2 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-500"
+                    class="absolute left-1/2 -translate-x-1/2 cursor-text px-1 text-black transition-all duration-300
+                        peer-focus:-top-7
+                        peer-focus:text-black
+                        peer-placeholder-shown:top-2
+                        peer-placeholder-shown:text-base
+                        peer-placeholder-shown:text-gray-500
+                        peer-not-placeholder-shown:-top-7
+                        peer-not-placeholder-shown:text-black"
                 >
                     Usuário
                 </label>
@@ -38,7 +45,14 @@
                 >
                 <label
                     for="senha"
-                    class="absolute left-1/2 -translate-x-1/2 cursor-text px-1 text-black transition-all duration-300 peer-focus:-top-7 peer-focus:text-black peer-placeholder-shown:top-2 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-500"
+                    class="absolute left-1/2 -translate-x-1/2 cursor-text px-1 text-black transition-all duration-300
+                        peer-focus:-top-7
+                        peer-focus:text-black
+                        peer-placeholder-shown:top-2
+                        peer-placeholder-shown:text-base
+                        peer-placeholder-shown:text-gray-500
+                        peer-not-placeholder-shown:-top-7
+                        peer-not-placeholder-shown:text-black"
                 >
                     Senha
                 </label>
@@ -46,11 +60,23 @@
         </div>
 
         <button
-            class="h-12 w-32 cursor-pointer rounded-lg bg-white transition duration-300 hover:bg-gray-100"
+            class="h-12 w-32 cursor-pointer rounded-lg bg-white transition duration-300 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
             type="submit"
+            [disabled]="isLoading()"
         >
-            Entrar
+            {{ isLoading() ? 'Entrando...' : 'Entrar' }}
         </button>
+
+        <p class="text-sm text-gray-600">
+            Não possui uma conta?
+
+            <a
+                routerLink="/register"
+                class="font-semibold text-blue-700 hover:text-blue-900 hover:underline transition"
+            >
+                Cadastre-se
+            </a>
+        </p>
     </form>
 
     @if (errorMessage()) {
