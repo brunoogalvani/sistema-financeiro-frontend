@@ -1,40 +1,52 @@
-<div class="flex justify-center items-center h-screen w-screen">
-    <form class="flex flex-col justify-evenly items-center bg-gray-200 h-110 w-90 rounded-xl p-5 shadow-[0_0px_20px_rgba(0,0,0,0.25)]" (ngSubmit)="login()">
-        <h3 class="text-3xl">Faça seu login</h3>
+<div class="flex min-h-dvh w-full flex-col items-center justify-center gap-4 px-4 py-8">
 
-        <div class="flex flex-col gap-10 w-[80%]">
+    <form
+        class="flex min-h-110 w-full max-w-90 flex-col justify-evenly items-center rounded-xl bg-gray-200 p-6 shadow-[0_0px_20px_rgba(0,0,0,0.25)]"
+        (ngSubmit)="login()"
+    >
+        <h3 class="text-2xl sm:text-3xl">
+            Faça seu login
+        </h3>
+
+        <div class="flex w-full max-w-[288px] flex-col gap-10">
 
             <div class="relative">
-
                 <input
                     id="usuario"
-                    class="peer bg-white h-10 w-full rounded-lg text-center outline-none"
+                    class="peer h-10 w-full rounded-lg bg-white text-center outline-none"
                     type="text"
                     placeholder=" "
                     name="username"
                     [(ngModel)]="username"
                 >
-                <label for="usuario" class="absolute cursor-text left-1/2 -translate-x-1/2 -top-7 px-1 text-black transition-all duration-300 peer-focus:-top-7 peer-focus:text-black peer-placeholder-shown:top-2 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-500">Usuário</label>
-
+                <label
+                    for="usuario"
+                    class="absolute left-1/2 -translate-x-1/2 cursor-text px-1 text-black transition-all duration-300 peer-focus:-top-7 peer-focus:text-black peer-placeholder-shown:top-2 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-500"
+                >
+                    Usuário
+                </label>
             </div>
 
             <div class="relative">
-
                 <input
                     id="senha"
-                    class="peer bg-white h-10 w-full rounded-lg text-center outline-none"
+                    class="peer h-10 w-full rounded-lg bg-white text-center outline-none"
                     type="password"
                     placeholder=" "
                     name="password"
                     [(ngModel)]="password"
                 >
-                <label for="senha" class="absolute cursor-text left-1/2 -translate-x-1/2 -top-7 px-1 text-black transition-all duration-300 peer-focus:-top-7 peer-focus:text-black peer-placeholder-shown:top-2 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-500">Senha</label>
-
+                <label
+                    for="senha"
+                    class="absolute left-1/2 -translate-x-1/2 cursor-text px-1 text-black transition-all duration-300 peer-focus:-top-7 peer-focus:text-black peer-placeholder-shown:top-2 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-500"
+                >
+                    Senha
+                </label>
             </div>
         </div>
 
         <button
-            class="bg-white h-12 w-30 rounded-lg hover:bg-gray-100 duration-300 cursor-pointer"
+            class="h-12 w-32 cursor-pointer rounded-lg bg-white transition duration-300 hover:bg-gray-100"
             type="submit"
         >
             Entrar
@@ -42,7 +54,7 @@
     </form>
 
     @if (errorMessage()) {
-        <p class="absolute top-[calc(50%+280px)] bg-red-200 text-red-500 text-sm text-center p-5 rounded-2xl shadow-[0_0px_15px_rgba(255,0,0,0.25)]">
+        <p class="w-full max-w-90 rounded-2xl bg-red-200 p-4 text-center text-sm text-red-500 shadow-[0_0px_15px_rgba(255,0,0,0.25)]">
             {{ errorMessage() }}
         </p>
     }

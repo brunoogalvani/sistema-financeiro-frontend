@@ -1,30 +1,29 @@
-<div class="flex flex-col gap-8">
-    <div class="flex justify-between items-start w-full min-h-11">
-        <span class="text-lg">Gerencie as suas despesas.</span>
+<div class="flex min-w-0 flex-col gap-6 sm:gap-8">
+    <div class="flex w-full min-w-0 flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
 
-        <div class="flex items-start gap-4">
+        <span class="text-base sm:text-lg">
+            Gerencie as suas despesas.
+        </span>
 
-            <div class="flex items-center gap-3 bg-white border border-gray-200 rounded-xl p-1.5">
+        <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
+
+            <div class="flex w-full items-center justify-between gap-3 rounded-xl border border-gray-200 bg-white p-1.5 sm:w-auto">
                 <button
                     type="button"
-                    class="w-8 h-8 flex items-center justify-center rounded-lg
-                        text-gray-500 hover:bg-gray-100 transition cursor-pointer
-                        disabled:opacity-30 disabled:cursor-not-allowed"
+                    class="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-gray-500 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-30"
                     [disabled]="!canChangeMonth(-1)"
                     (click)="changeMonth(-1)"
                 >
                     <i class="bi bi-chevron-left"></i>
                 </button>
 
-                <span class="text-sm font-semibold text-gray-700 min-w-32 text-center">
+                <span class="min-w-32 text-center text-sm font-semibold text-gray-700">
                     {{ formatMonth(selectedMonth()) }}
                 </span>
 
                 <button
                     type="button"
-                    class="w-8 h-8 flex items-center justify-center rounded-lg
-                        text-gray-500 hover:bg-gray-100 transition cursor-pointer
-                        disabled:opacity-30 disabled:cursor-not-allowed"
+                    class="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-gray-500 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-30"
                     [disabled]="!canChangeMonth(1)"
                     (click)="changeMonth(1)"
                 >
@@ -34,7 +33,8 @@
 
             <button
                 (click)="openCreateModal()"
-                class="bg-green-600 hover:bg-green-700 text-white px-5 py-2.5 rounded-xl font-medium transition flex items-center gap-2 cursor-pointer">
+                class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-green-600 px-5 py-3 font-medium text-white transition hover:bg-green-700 sm:w-auto"
+            >
                 <i class="bi bi-plus-lg"></i>
                 Nova Despesa
             </button>
@@ -42,28 +42,29 @@
         </div>
     </div>
 
-    <div class="bg-gray-100 rounded-2xl p-6 w-fit">
-        <span class="text-gray-500 text-sm font-medium">
+    <div class="w-full rounded-2xl bg-gray-100 p-5 sm:w-fit sm:p-6">
+
+        <span class="text-sm font-medium text-gray-500">
             TOTAL DE DESPESAS DO MÊS
         </span>
 
-        <p class="text-3xl font-semibold mt-2">
+        <p class="mt-2 wrap-break-word text-2xl font-semibold sm:text-3xl">
             {{ totalExpenses() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
         </p>
     </div>
 
-    <div class="max-h-[60vh] overflow-auto rounded-xl scrollbar-gutter-stable">
+    <div class="hidden max-h-[60vh] overflow-auto rounded-xl lg:block scrollbar-gutter-stable">
 
-        <table class="w-full table-fixed">
+        <table class="w-full min-w-212.5 table-fixed">
 
             <thead class="sticky top-0 z-10 bg-white">
                 <tr class="border-b border-gray-200 text-left">
-                    <th class="w-[30%] p-4">Descrição</th>
+                    <th class="w-[25%] p-4">Descrição</th>
                     <th class="w-[20%] p-4">Categoria</th>
                     <th class="w-[15%] p-4">Data</th>
                     <th class="w-[15%] p-4">Parcelas</th>
                     <th class="w-[15%] p-4 text-right">Valor</th>
-                    <th class="w-[5%] p-4"></th>
+                    <th class="w-[10%] p-4"></th>
                 </tr>
             </thead>
 
@@ -84,11 +85,11 @@
 
                     <tr class="border-b border-gray-100">
 
-                        <td class="p-4">
+                        <td class="wrap-break-word p-4">
                             {{ expense.name }}
                         </td>
 
-                        <td class="p-4">
+                        <td class="wrap-break-word p-4">
                             {{ expense.categoryName }}
                         </td>
 
@@ -109,10 +110,11 @@
                         </td>
 
                         <td class="p-4">
-                            <div class="flex gap-3 justify-end">
+                            <div class="flex justify-end gap-3">
                                 <button
                                     class="cursor-pointer"
                                     (click)="openEditModal(expense)"
+                                    aria-label="Editar despesa"
                                 >
                                     <i class="bi bi-pencil"></i>
                                 </button>
@@ -120,6 +122,7 @@
                                 <button
                                     class="cursor-pointer text-red-700"
                                     (click)="openDeleteModal(expense)"
+                                    aria-label="Excluir despesa"
                                 >
                                     <i class="bi bi-trash"></i>
                                 </button>
@@ -135,6 +138,97 @@
         </table>
 
     </div>
+    
+    <div class="flex flex-col gap-3 lg:hidden">
+
+        @if (expenses().length === 0) {
+
+            <div class="rounded-2xl border border-gray-200 bg-white p-8 text-center">
+
+                <i class="bi bi-receipt text-4xl text-gray-300"></i>
+
+                <p class="mt-4 font-medium text-gray-600">
+                    Nenhuma despesa encontrada
+                </p>
+
+                <p class="mt-1 text-sm text-gray-400">
+                    Não há despesas registradas neste mês.
+                </p>
+
+            </div>
+
+        }
+
+        @for (expense of expenses(); track expense.id) {
+
+            <div class="min-w-0 rounded-2xl border border-gray-200 bg-white p-4 sm:p-5">
+
+                <!-- NOME E VALOR -->
+                <div class="flex min-w-0 items-start justify-between gap-3">
+
+                    <div class="min-w-0">
+                        <p class="wrap-break-word font-semibold text-gray-800">
+                            {{ expense.name }}
+                        </p>
+
+                        <p class="mt-1 text-sm text-gray-500">
+                            {{ expense.categoryName }}
+                        </p>
+                    </div>
+
+                    <span class="shrink-0 text-right font-semibold text-gray-800">
+                        {{ expense.price | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                    </span>
+
+                </div>
+
+                <!-- INFORMAÇÕES -->
+                <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-gray-100 pt-3 text-sm text-gray-500">
+
+                    <span class="flex items-center gap-2">
+                        <i class="bi bi-calendar3"></i>
+                        {{ formatDate(expense.date) }}
+                    </span>
+
+                    <span class="flex items-center gap-2">
+                        <i class="bi bi-credit-card"></i>
+
+                        @if (expense.installmentNumber) {
+                            {{ expense.installmentNumber }}/{{ expense.totalInstallments }} parcelas
+                        } @else {
+                            Compra única
+                        }
+                    </span>
+
+                </div>
+
+                <!-- AÇÕES -->
+                <div class="mt-4 flex justify-end gap-2 border-t border-gray-100 pt-3">
+
+                    <button
+                        class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-gray-600 transition hover:bg-gray-100"
+                        (click)="openEditModal(expense)"
+                    >
+                        <i class="bi bi-pencil"></i>
+                        Editar
+                    </button>
+
+                    <button
+                        class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-red-600 transition hover:bg-red-50"
+                        (click)="openDeleteModal(expense)"
+                    >
+                        <i class="bi bi-trash"></i>
+                        Excluir
+                    </button>
+
+                </div>
+
+            </div>
+
+        }
+
+    </div>
+
 </div>
 
 @if (modalOpen() === 'CREATE') {
@@ -143,13 +237,13 @@
         [modalOpen]="true"
         (closeModal)="closeModal()"
     >
-        <div class="flex flex-col gap-3 mt-6">
+        <div class="mt-6 flex w-full min-w-0 flex-col gap-3">
 
             <label for="expense-type">Tipo de despesa</label>
             <select
                 id="expense-type"
                 [(ngModel)]="expenseType"
-                class="bg-gray-100 rounded-lg p-3 outline-none"
+                class="w-full min-w-0 rounded-lg bg-gray-100 p-3 outline-none"
             >
                 <option value="SINGLE">Compra única</option>
                 <option value="INSTALLMENT">Parcelada</option>
@@ -160,7 +254,7 @@
                 id="expense-name"
                 type="text"
                 [(ngModel)]="expenseName"
-                class="bg-gray-100 rounded-lg p-3 outline-none"
+                class="w-full min-w-0 rounded-lg bg-gray-100 p-3 outline-none"
                 placeholder="Ex.: Netflix"
             >
 
@@ -169,7 +263,7 @@
                 id="expense-price"
                 type="number"
                 [(ngModel)]="expensePrice"
-                class="bg-gray-100 rounded-lg p-3 outline-none"
+                class="w-full min-w-0 rounded-lg bg-gray-100 p-3 outline-none"
                 placeholder="Ex.: 59,99"
             >
 
@@ -177,7 +271,7 @@
             <select
                 id="expense-category"
                 [(ngModel)]="expenseCategory"
-                class="bg-gray-100 rounded-lg p-3 outline-none"
+                class="w-full min-w-0 rounded-lg bg-gray-100 p-3 outline-none"
             >
                 <option value="" disabled>Selecione uma categoria</option>
 
@@ -197,7 +291,7 @@
                     type="number"
                     min="2"
                     [(ngModel)]="expenseInstallments"
-                    class="bg-gray-100 rounded-lg p-3 outline-none"
+                    class="w-full min-w-0 rounded-lg bg-gray-100 p-3 outline-none"
                     placeholder="Ex.: 12"
                 >
 
@@ -208,20 +302,20 @@
                 id="expense-date"
                 type="date"
                 [(ngModel)]="expenseDate"
-                class="bg-gray-100 rounded-lg p-3 outline-none"
+                class="w-full min-w-0 rounded-lg bg-gray-100 p-3 outline-none"
             >
         </div>
 
-        <div class="flex justify-end gap-3 mt-8">
+        <div class="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
             <button
-                class="px-5 py-3 rounded-xl hover:bg-gray-100 duration-200 cursor-pointer"
+                class="w-full px-5 py-3 rounded-xl hover:bg-gray-100 duration-200 cursor-pointer sm:w-auto"
                 (click)="closeModal()"
             >
                 Cancelar
             </button>
 
             <button
-                class="bg-green-600 text-white px-5 py-3 rounded-xl hover:bg-green-700 duration-200 cursor-pointer disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed"
+                class="w-full bg-green-600 text-white px-5 py-3 rounded-xl hover:bg-green-700 duration-200 cursor-pointer disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed sm:w-auto"
                 [disabled]="!isExpenseValid()"
                 (click)="createExpense()"
             >
@@ -235,7 +329,7 @@
         [modalOpen]="true"
         (closeModal)="closeModal()"
     >
-        <div class="flex flex-col gap-3 mt-6">
+        <div class="mt-6 flex w-full min-w-0 flex-col gap-3">
 
             @if (selectedExpense()?.installmentGroupId) {
 
@@ -245,7 +339,7 @@
                     id="expense-type"
                     [ngModel]="operationType()"
                     (ngModelChange)="operationType.set($event)"
-                    class="bg-gray-100 rounded-lg p-3 outline-none"
+                    class="w-full min-w-0 rounded-lg bg-gray-100 p-3 outline-none"
                 >
                     <option value="SINGLE">Apenas esta parcela</option>
                     <option value="ALL_INSTALLMENTS">Todas as parcelas</option>
@@ -259,7 +353,7 @@
                 id="expense-name"
                 type="text"
                 [(ngModel)]="expenseName"
-                class="bg-gray-100 rounded-lg p-3 outline-none"
+                class="w-full min-w-0 rounded-lg bg-gray-100 p-3 outline-none"
                 placeholder="Ex.: Netflix"
             >
 
@@ -271,7 +365,7 @@
                     id="expense-price"
                     type="number"
                     [(ngModel)]="expenseInstallmentTotalPrice"
-                    class="bg-gray-100 rounded-lg p-3 outline-none"
+                    class="w-full min-w-0 rounded-lg bg-gray-100 p-3 outline-none"
                     placeholder="Ex.: 59,99"
                 >
 
@@ -283,7 +377,7 @@
                     id="expense-price"
                     type="number"
                     [(ngModel)]="expensePrice"
-                    class="bg-gray-100 rounded-lg p-3 outline-none"
+                    class="w-full min-w-0 rounded-lg bg-gray-100 p-3 outline-none"
                     placeholder="Ex.: 59,99"
                 >
 
@@ -294,7 +388,7 @@
             <select
                 id="expense-category"
                 [(ngModel)]="expenseCategory"
-                class="bg-gray-100 rounded-lg p-3 outline-none"
+                class="w-full min-w-0 rounded-lg bg-gray-100 p-3 outline-none"
             >
                 <option value="" disabled>Selecione uma categoria</option>
 
@@ -314,7 +408,7 @@
                     type="number"
                     min="2"
                     [(ngModel)]="expenseInstallments"
-                    class="bg-gray-100 rounded-lg p-3 outline-none"
+                    class="w-full min-w-0 rounded-lg bg-gray-100 p-3 outline-none"
                     placeholder="Ex.: 12"
                 >
 
@@ -325,20 +419,20 @@
                 id="expense-date"
                 type="date"
                 [(ngModel)]="expenseDate"
-                class="bg-gray-100 rounded-lg p-3 outline-none"
+                class="w-full min-w-0 rounded-lg bg-gray-100 p-3 outline-none"
             >
         </div>
 
-        <div class="flex justify-end gap-3 mt-8">
+        <div class="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
             <button
-                class="px-5 py-3 rounded-xl hover:bg-gray-100 duration-200 cursor-pointer"
+                class="w-full px-5 py-3 rounded-xl hover:bg-gray-100 duration-200 cursor-pointer sm:w-auto"
                 (click)="closeModal()"
             >
                 Cancelar
             </button>
 
             <button
-                class="bg-green-600 text-white px-5 py-3 rounded-xl hover:bg-green-700 duration-200 cursor-pointer disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed"
+                class="w-full bg-green-600 text-white px-5 py-3 rounded-xl hover:bg-green-700 duration-200 cursor-pointer disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed sm:w-auto"
                 [disabled]="!isExpenseValid()"
                 (click)="editExpense()"
             >
@@ -382,16 +476,16 @@
 
             </div>
 
-            <div class="flex justify-end gap-3 mt-8">
+            <div class="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
                 <button
-                    class="px-5 py-3 rounded-xl hover:bg-gray-100 duration-200 cursor-pointer"
+                    class="w-full px-5 py-3 rounded-xl hover:bg-gray-100 duration-200 cursor-pointer sm:w-auto"
                     (click)="closeModal()"
                 >
                     Cancelar
                 </button>
 
                 <button
-                    class="bg-red-500 px-5 py-3 rounded-xl hover:bg-red-400 duration-200 cursor-pointer disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed"
+                    class="w-full bg-red-500 px-5 py-3 rounded-xl hover:bg-red-400 duration-200 cursor-pointer disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed sm:w-auto"
                     [disabled]="!operationType()"
                     (click)="confirmDelete()"
                 >
@@ -405,16 +499,16 @@
                 Deseja realmente excluir esta despesa?
             </p>
 
-            <div class="flex justify-end gap-3 mt-8">
+            <div class="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
                 <button
-                    class="px-5 py-3 rounded-xl hover:bg-gray-100 duration-200 cursor-pointer"
+                    class="w-full px-5 py-3 rounded-xl hover:bg-gray-100 duration-200 cursor-pointer sm:w-auto"
                     (click)="closeModal()"
                 >
                     Cancelar
                 </button>
 
                 <button
-                    class="bg-red-500 px-5 py-3 rounded-xl hover:bg-red-400 duration-200 cursor-pointer"
+                    class="w-full bg-red-500 px-5 py-3 rounded-xl hover:bg-red-400 duration-200 cursor-pointer sm:w-auto"
                     (click)="confirmDelete()"
                 >
                     Excluir
