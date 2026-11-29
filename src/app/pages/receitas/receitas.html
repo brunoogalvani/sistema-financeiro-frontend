@@ -1,11 +1,13 @@
 <div class="flex flex-col gap-8">
     <!-- CABEÇALHO -->
-    <div class="flex justify-between items-start w-full min-h-11">
-        <span class="text-lg">Gerencie suas fontes de renda.</span>
+    <div class="flex w-full flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <span class="text-base sm:text-lg">
+            Gerencie suas fontes de renda.
+        </span>
 
         <button
             (click)="abrirFormulario()"
-            class="bg-green-600 hover:bg-green-700 text-white px-5 py-2.5 rounded-xl font-medium transition flex items-center gap-2 cursor-pointer"
+            class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-green-600 px-5 py-3 font-medium text-white transition hover:bg-green-700 sm:w-auto"
         >
             <i class="bi bi-plus-lg"></i>
             Nova Receita
@@ -13,9 +15,9 @@
     </div>
 
     <!-- RESUMO -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
 
-        <div class="bg-gray-100 rounded-2xl p-6">
+        <div class="min-w-0 rounded-2xl bg-gray-100 p-5 sm:p-6">
             <div class="flex items-center justify-between">
                 <span class="text-gray-500 text-sm font-medium">
                     RECEITAS MENSAIS ATIVAS
@@ -23,12 +25,12 @@
                 <i class="bi bi-wallet2 text-green-600 text-xl"></i>
             </div>
 
-            <p class="text-3xl font-semibold mt-2">
+            <p class="mt-2 wrap-break-word text-2xl font-semibold sm:text-3xl">
                 {{ totalReceitasAtivas() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
             </p>
         </div>
 
-        <div class="bg-gray-100 rounded-2xl p-6">
+        <div class="min-w-0 rounded-2xl bg-gray-100 p-5 sm:p-6">
             <div class="flex items-center justify-between">
                 <span class="text-gray-500 text-sm font-medium">
                     FONTES DE RENDA ATIVAS
@@ -36,19 +38,19 @@
                 <i class="bi bi-graph-up-arrow text-blue-600 text-xl"></i>
             </div>
 
-            <p class="text-3xl font-semibold mt-2">
+            <p class="mt-2 wrap-break-word text-2xl font-semibold sm:text-3xl">
                 {{ quantidadeReceitasAtivas() }}
             </p>
         </div>
 
     </div>
 
-    <!-- HISTÓRICO DE RECEITAS -->
-    <div class="overflow-x-auto">
+    <!-- HISTÓRICO DESKTOP -->
+    <div class="hidden max-h-[60vh] overflow-auto rounded-xl lg:block scrollbar-gutter-stable">
 
-        <table class="w-full table-fixed">
+        <table class="w-full min-w-187.5 table-fixed">
 
-            <thead>
+            <thead class="sticky top-0 z-10 bg-white">
                 <tr class="border-b border-gray-200 text-left">
                     <th class="w-[25%] p-4">Valor</th>
                     <th class="w-[20%] p-4">Data de início</th>
@@ -78,7 +80,7 @@
 
                     <tr class="border-b border-gray-100">
 
-                        <td class="p-4 font-medium">
+                        <td class="wrap-break-word p-4 font-medium">
                             {{ receita.amount | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
                         </td>
 
@@ -90,28 +92,29 @@
                             @if (receita.endDate) {
                                 {{ receita.endDate | date:'dd/MM/yyyy':'':'pt-BR' }}
                             } @else {
-                                -
+                                Não definido
                             }
                         </td>
 
                         <td class="p-4">
                             @if (!receita.endDate) {
-                                <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-medium">
+                                <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-700">
                                     Ativa
                                 </span>
                             } @else {
-                                <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs font-medium">
+                                <span class="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600">
                                     Encerrada
                                 </span>
                             }
                         </td>
 
                         <td class="p-4">
-                            <div class="flex gap-3 justify-end">
+                            <div class="flex justify-end gap-3">
 
                                 <button
                                     class="cursor-pointer"
                                     (click)="editarReceita(receita)"
+                                    aria-label="Editar receita"
                                 >
                                     <i class="bi bi-pencil"></i>
                                 </button>
@@ -119,6 +122,7 @@
                                 <button
                                     class="cursor-pointer text-red-700"
                                     (click)="excluirReceita(receita)"
+                                    aria-label="Excluir receita"
                                 >
                                     <i class="bi bi-trash"></i>
                                 </button>
@@ -135,6 +139,106 @@
         </table>
 
     </div>
+
+    <!-- HISTÓRICO MOBILE E TABLET -->
+    <div class="flex flex-col gap-3 lg:hidden">
+
+        @if (loading()) {
+
+            <div class="rounded-2xl border border-gray-200 bg-white p-8 text-center text-gray-500">
+                Carregando receitas...
+            </div>
+
+        } @else if (receitas().length === 0) {
+
+            <div class="rounded-2xl border border-gray-200 bg-white p-8 text-center">
+
+                <i class="bi bi-wallet2 text-4xl text-gray-300"></i>
+
+                <p class="mt-4 font-medium text-gray-600">
+                    Nenhuma receita cadastrada
+                </p>
+
+            </div>
+
+        }
+
+        @for (receita of receitas(); track receita.id) {
+
+            <div class="min-w-0 rounded-2xl border border-gray-200 bg-white p-4 sm:p-5">
+
+                <!-- VALOR E STATUS -->
+                <div class="flex min-w-0 items-start justify-between gap-3">
+
+                    <div class="min-w-0">
+                        <p class="text-sm text-gray-500">
+                            Valor da receita
+                        </p>
+
+                        <p class="mt-1 wrap-break-word text-xl font-semibold text-gray-800">
+                            {{ receita.amount | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                        </p>
+                    </div>
+
+                    @if (!receita.endDate) {
+                        <span class="shrink-0 rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-700">
+                            Ativa
+                        </span>
+                    } @else {
+                        <span class="shrink-0 rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600">
+                            Encerrada
+                        </span>
+                    }
+
+                </div>
+
+                <!-- DATAS -->
+                <div class="mt-4 flex flex-col gap-2 border-t border-gray-100 pt-3 text-sm text-gray-500">
+
+                    <span class="flex items-center gap-2">
+                        <i class="bi bi-calendar-check"></i>
+                        Início: {{ receita.startDate | date:'dd/MM/yyyy':'':'pt-BR' }}
+                    </span>
+
+                    <span class="flex items-center gap-2">
+                        <i class="bi bi-calendar-x"></i>
+                        Término:
+
+                        @if (receita.endDate) {
+                            {{ receita.endDate | date:'dd/MM/yyyy':'':'pt-BR' }}
+                        } @else {
+                            Não definido
+                        }
+                    </span>
+
+                </div>
+
+                <!-- AÇÕES -->
+                <div class="mt-4 flex justify-end gap-2 border-t border-gray-100 pt-3">
+
+                    <button
+                        class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-gray-600 transition hover:bg-gray-100"
+                        (click)="editarReceita(receita)"
+                    >
+                        <i class="bi bi-pencil"></i>
+                        Editar
+                    </button>
+
+                    <button
+                        class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-red-600 transition hover:bg-red-50"
+                        (click)="excluirReceita(receita)"
+                    >
+                        <i class="bi bi-trash"></i>
+                        Excluir
+                    </button>
+
+                </div>
+
+            </div>
+
+        }
+
+    </div>
 </div>
 
 <!-- MODAL DE CRIAÇÃO -->
@@ -144,7 +248,7 @@
         [modalOpen]="true"
         (closeModal)="closeModal()"
     >
-        <div class="flex flex-col gap-3 mt-6">
+        <div class="mt-6 flex w-full min-w-0 flex-col gap-3">
 
             <label for="income-amount">Valor</label>
             <input
@@ -154,7 +258,7 @@
                 min="0.01"
                 [ngModel]="valor()"
                 (ngModelChange)="valor.set($event)"
-                class="bg-gray-100 rounded-lg p-3 outline-none"
+                class="w-full min-w-0 rounded-lg bg-gray-100 p-3 outline-none"
                 placeholder="Ex.: 3500,00"
             >
 
@@ -164,22 +268,22 @@
                 type="date"
                 [ngModel]="dataInicio()"
                 (ngModelChange)="dataInicio.set($event)"
-                class="bg-gray-100 rounded-lg p-3 outline-none"
+                class="w-full min-w-0 rounded-lg bg-gray-100 p-3 outline-none"
             >
 
         </div>
 
-        <div class="flex justify-end gap-3 mt-8">
+        <div class="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
 
             <button
-                class="px-5 py-3 rounded-xl hover:bg-gray-100 duration-200 cursor-pointer"
+                class="w-full cursor-pointer rounded-xl px-5 py-3 duration-200 hover:bg-gray-100 sm:w-auto"
                 (click)="closeModal()"
             >
                 Cancelar
             </button>
 
             <button
-                class="bg-green-600 text-white px-5 py-3 rounded-xl hover:bg-green-700 duration-200 cursor-pointer disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed"
+                class="w-full cursor-pointer rounded-xl bg-green-600 px-5 py-3 text-white duration-200 hover:bg-green-700 disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-500 sm:w-auto"
                 [disabled]="!isIncomeValid()"
                 (click)="salvarReceita()"
             >
@@ -197,7 +301,7 @@
         [modalOpen]="true"
         (closeModal)="closeModal()"
     >
-        <div class="flex flex-col gap-3 mt-6">
+        <div class="mt-6 flex w-full min-w-0 flex-col gap-3">
 
             <label for="income-amount">Valor</label>
             <input
@@ -207,7 +311,7 @@
                 min="0.01"
                 [ngModel]="valor()"
                 (ngModelChange)="valor.set($event)"
-                class="bg-gray-100 rounded-lg p-3 outline-none"
+                class="w-full min-w-0 rounded-lg bg-gray-100 p-3 outline-none"
                 placeholder="Ex.: 3500,00"
             >
 
@@ -217,7 +321,7 @@
                 type="date"
                 [ngModel]="dataInicio()"
                 (ngModelChange)="dataInicio.set($event)"
-                class="bg-gray-100 rounded-lg p-3 outline-none"
+                class="w-full min-w-0 rounded-lg bg-gray-100 p-3 outline-none"
             >
 
             <label for="income-end-date">Data de término</label>
@@ -226,22 +330,22 @@
                 type="date"
                 [ngModel]="dataFim()"
                 (ngModelChange)="dataFim.set($event || null)"
-                class="bg-gray-100 rounded-lg p-3 outline-none"
+                class="w-full min-w-0 rounded-lg bg-gray-100 p-3 outline-none"
             >
 
         </div>
 
-        <div class="flex justify-end gap-3 mt-8">
+        <div class="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
 
             <button
-                class="px-5 py-3 rounded-xl hover:bg-gray-100 duration-200 cursor-pointer"
+                class="w-full cursor-pointer rounded-xl px-5 py-3 duration-200 hover:bg-gray-100 sm:w-auto"
                 (click)="closeModal()"
             >
                 Cancelar
             </button>
 
             <button
-                class="bg-green-600 text-white px-5 py-3 rounded-xl hover:bg-green-700 duration-200 cursor-pointer disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed"
+                class="w-full cursor-pointer rounded-xl bg-green-600 px-5 py-3 text-white duration-200 hover:bg-green-700 disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-500 sm:w-auto"
                 [disabled]="!isIncomeValid()"
                 (click)="salvarReceita()"
             >
@@ -263,17 +367,17 @@
             Deseja realmente excluir esta receita?
         </p>
 
-        <div class="flex justify-end gap-3 mt-8">
+        <div class="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
 
             <button
-                class="px-5 py-3 rounded-xl hover:bg-gray-100 duration-200 cursor-pointer"
+                class="w-full cursor-pointer rounded-xl px-5 py-3 duration-200 hover:bg-gray-100 sm:w-auto"
                 (click)="closeModal()"
             >
                 Cancelar
             </button>
 
             <button
-                class="bg-red-500 px-5 py-3 rounded-xl hover:bg-red-400 duration-200 cursor-pointer"
+                class="w-full cursor-pointer rounded-xl bg-red-500 px-5 py-3 text-white duration-200 hover:bg-red-400 sm:w-auto"
                 (click)="confirmDelete()"
             >
                 Excluir

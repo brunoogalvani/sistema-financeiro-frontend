@@ -1,22 +1,26 @@
 <div class="flex flex-col gap-8">
-    <div class="flex justify-between items-start w-full min-h-11">
-        <span class="text-lg">Gerencie as categorias das suas receitas e despesas.</span>
+    <div class="flex w-full flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <span class="text-base sm:text-lg">
+            Gerencie as categorias das suas receitas e despesas.
+        </span>
+
         <button
             (click)="openCreateModal()"
-            class="bg-green-600 hover:bg-green-700 text-white px-5 py-2.5 rounded-xl font-medium transition flex items-center gap-2 cursor-pointer">
+            class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-green-600 px-5 py-3 font-medium text-white transition hover:bg-green-700 sm:w-auto"
+        >
             <i class="bi bi-plus-lg"></i>
             Nova Categoria
         </button>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+    <div class="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
         @for (category of categories(); track category.id) {
-            <div class="bg-gray-100 p-5 rounded-2xl shadow-sm flex justify-between items-center">
-                <div class="flex items-center gap-3">
-                    <span class="text-lg">{{ category.name }}</span>
+            <div class="flex min-w-0 items-center justify-between gap-3 rounded-2xl bg-gray-100 p-4 shadow-sm sm:p-5">
+                <div class="flex min-w-0 items-center gap-3">
+                    <span class="wrap-break-word text-base sm:text-lg">{{ category.name }}</span>
                 </div>
 
-                <div class="flex gap-3">
+                <div class="flex shrink-0 gap-3">
                     <button
                         class="cursor-pointer"
                         (click)="openEditModal(category)"
@@ -48,22 +52,22 @@
                     id="category-name"
                     type="text"
                     [(ngModel)]="categoryName"
-                    class="bg-gray-100 rounded-lg p-3 outline-none"
+                    class="w-full min-w-0 rounded-lg bg-gray-100 p-3 outline-none"
                     placeholder="Ex.: Alimentação"
                 >
             </div>
 
-            <div class="flex justify-end gap-3 mt-8">
+            <div class="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
 
                 <button
-                    class="px-5 py-3 rounded-xl hover:bg-gray-100 duration-200 cursor-pointer"
+                    class="w-full cursor-pointer rounded-xl px-5 py-3 duration-200 hover:bg-gray-100 sm:w-auto"
                     (click)="closeModal()"
                 >
                     Cancelar
                 </button>
 
                 <button
-                    class="bg-green-600 text-white px-5 py-3 rounded-xl hover:bg-green-700 duration-200 cursor-pointer"
+                    class="w-full cursor-pointer rounded-xl bg-green-600 px-5 py-3 text-white duration-200 hover:bg-green-700 sm:w-auto"
                     (click)="saveCategory()"
                 >
                     @if (editingCategoryId()) {
