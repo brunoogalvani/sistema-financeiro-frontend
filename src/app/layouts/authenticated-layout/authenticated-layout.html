@@ -1,10 +1,10 @@
-<div class="flex h-screen overflow-hidden">
+<div class="flex min-h-dvh flex-col md:h-screen md:flex-row md:overflow-hidden">
     <app-sidebar />
-    
-    <main class="flex-1">
+
+    <main class="flex min-w-0 flex-1 flex-col md:overflow-hidden">
         <app-header />
 
-        <section class="p-10">
+        <section class="min-w-0 flex-1 p-4 sm:p-6 lg:p-10 md:overflow-y-auto">
             <router-outlet />
         </section>
     </main>

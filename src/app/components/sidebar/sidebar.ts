@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { SidebarButton } from '../sidebar-button/sidebar-button';
 
 @Component({
@@ -8,6 +8,7 @@ import { SidebarButton } from '../sidebar-button/sidebar-button';
   styleUrl: './sidebar.css',
 })
 export class Sidebar {
+  menuAberto = signal(false);
 
   botoes = [
     {
@@ -30,5 +31,5 @@ export class Sidebar {
       icone: 'bi-arrow-down-circle',
       rota: '/despesas'
     }
-  ]
+  ];
 }

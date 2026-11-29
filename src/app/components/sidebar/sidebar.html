@@ -1,15 +1,75 @@
-<div class="w-80 h-screen border-r-2 border-gray-200 flex flex-col">
-    <section class="text-2xl border-b-2 border-gray-200 h-25 flex gap-3 justify-center items-center">
-        <i class="bi bi-wallet2"></i> Sistema Financeiro
+<!-- BOTÃO DE MENU MOBILE -->
+<div class="flex h-16 shrink-0 items-center border-b border-gray-200 px-4 md:hidden">
+    <button
+        type="button"
+        class="flex items-center gap-2 rounded-lg px-3 py-2 text-lg hover:bg-gray-100"
+        (click)="menuAberto.set(true)"
+        aria-label="Abrir menu"
+    >
+        <i class="bi bi-list text-2xl"></i>
+        <span>Menu</span>
+    </button>
+</div>
+
+<!-- FUNDO ESCURECIDO -->
+@if (menuAberto()) {
+    <button
+        type="button"
+        class="fixed inset-0 z-40 bg-black/40 md:hidden"
+        (click)="menuAberto.set(false)"
+        aria-label="Fechar menu"
+    ></button>
+}
+
+<!-- SIDEBAR DESKTOP -->
+<aside class="hidden h-screen w-80 shrink-0 flex-col border-r-2 border-gray-200 md:flex">
+    <section class="flex h-25 items-center justify-center gap-3 border-b-2 border-gray-200 text-2xl">
+        <i class="bi bi-wallet2"></i>
+        Sistema Financeiro
     </section>
 
     <section class="flex flex-col gap-3 p-3">
         @for (botao of botoes; track botao.rota) {
-            <app-sidebar-button 
+            <app-sidebar-button
                 [nome]="botao.nome"
                 [icone]="botao.icone"
                 [rota]="botao.rota"
             />
         }
     </section>
-</div>
+</aside>
+
+<!-- SIDEBAR MOBILE -->
+@if (menuAberto()) {
+    <aside class="fixed inset-y-0 left-0 z-50 flex w-80 max-w-[85vw] flex-col border-r-2 border-gray-200 bg-white shadow-xl md:hidden">
+
+        <section class="flex h-16 shrink-0 items-center justify-between border-b-2 border-gray-200 px-5 text-xl">
+            <button
+                type="button"
+                class="rounded-lg p-2 hover:bg-gray-100"
+                (click)="menuAberto.set(false)"
+                aria-label="Fechar menu"
+            >
+                <i class="bi bi-x-lg"></i>
+            </button>
+            
+            <div class="flex items-center gap-3">
+                <i class="bi bi-wallet2"></i>
+                Sistema Financeiro
+            </div>
+        </section>
+
+        <section class="flex flex-col gap-3 p-3">
+            @for (botao of botoes; track botao.rota) {
+                <div (click)="menuAberto.set(false)">
+                    <app-sidebar-button
+                        [nome]="botao.nome"
+                        [icone]="botao.icone"
+                        [rota]="botao.rota"
+                    />
+                </div>
+            }
+        </section>
+
+    </aside>
+}
