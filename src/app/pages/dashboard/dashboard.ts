@@ -128,11 +128,6 @@ export class Dashboard implements OnInit {
     return `conic-gradient(${gradients.join(', ')})`;
   });
 
-  recentExpenses = computed(() =>
-    [...this.expenses()]
-      .slice(0, 5)
-  );
-
   ngOnInit(): void {
     this.loadAvailableMonths();
   }
