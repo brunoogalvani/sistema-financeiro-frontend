@@ -22,6 +22,8 @@ export class Despesas {
   expenses = signal<Expense[]>([]);
   categories = signal<Category[]>([]);
 
+  loading = signal(true);
+
   modalOpen = signal<'CREATE' | 'EDIT' | 'DELETE' | null>(null);
   selectedExpense = signal<Expense | null>(null);
   operationType = signal<'SINGLE' | 'ALL_INSTALLMENTS' | null>(null);
@@ -140,7 +142,10 @@ export class Despesas {
 
         this.loadExpenses(monthToLoad);
       },
-      error: error => console.log(error)
+      error: error => {
+        console.log(error);
+        this.loading.set(false);
+      }
     });
   }
 
@@ -156,16 +161,20 @@ export class Despesas {
   }
 
   loadExpenses(month: string) {
+    this.loading.set(true);
+    this.expenses.set([]);
     this.selectedMonth.set(month);
 
     this.expenseService.getExpenses(month).subscribe({
       next: (response) => {
         this.expenses.set(response.data.reverse());
+        this.loading.set(false);
       },
       error: (error) => {
         console.log(error);
+        this.loading.set(false);
       }
-    })
+    });
   }
 
   canChangeMonth(direction: -1 | 1): boolean {

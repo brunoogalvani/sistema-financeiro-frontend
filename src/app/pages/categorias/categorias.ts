@@ -18,6 +18,8 @@ export class Categorias {
 
   categoryName = '';
 
+  loading = signal(true);
+
   openCreateModal() {
     this.editingCategoryId.set(null);
     this.categoryName = '';
@@ -40,11 +42,13 @@ export class Categorias {
     this.categoryService.getCategories().subscribe({
       next: (response) => {
         this.categories.set(response.data);
+        this.loading.set(false);
       },
       error: (error) => {
-        console.log(error)
+        console.log(error);
+        this.loading.set(false);
       }
-    })
+    });
   }
 
   saveCategory() {
