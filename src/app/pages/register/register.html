@@ -1,7 +1,7 @@
 <div class="flex min-h-dvh w-full flex-col items-center justify-center gap-4 px-4 py-8">
 
     <form
-        class="flex min-h-130 w-full max-w-90 flex-col justify-evenly items-center rounded-xl bg-gray-200 p-6 shadow-[0_0px_20px_rgba(0,0,0,0.25)]"
+        class="flex min-h-160 w-full max-w-90 flex-col justify-evenly items-center rounded-xl bg-gray-200 p-6 shadow-[0_0px_20px_rgba(0,0,0,0.25)]"
         (ngSubmit)="register()"
     >
         <h3 class="text-2xl sm:text-3xl">
@@ -55,6 +55,32 @@
                         peer-not-placeholder-shown:text-black"
                 >
                     Usuário
+                </label>
+            </div>
+
+            <div class="relative">
+                <input
+                    id="renda"
+                    class="peer h-10 w-full appearance-none rounded-lg bg-white text-center outline-none"
+                    type="number"
+                    placeholder=" "
+                    name="renda"
+                    [(ngModel)]="initialIncome"
+                    min="0"
+                    step="0.01"
+                >
+                <label
+                    for="renda"
+                    class="absolute left-1/2 -translate-x-1/2 cursor-text px-1 text-black transition-all duration-300
+                        peer-focus:-top-7
+                        peer-focus:text-black
+                        peer-placeholder-shown:top-2
+                        peer-placeholder-shown:text-base
+                        peer-placeholder-shown:text-gray-500
+                        peer-not-placeholder-shown:-top-7
+                        peer-not-placeholder-shown:text-black"
+                >
+                    Renda atual
                 </label>
             </div>
 

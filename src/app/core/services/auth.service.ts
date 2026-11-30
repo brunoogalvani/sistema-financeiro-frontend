@@ -48,9 +48,10 @@ export class AuthService {
     });
   }
 
-  register(name: string, username: string, password: string) {
+  register(name: string, initialIncome: number, username: string, password: string) {
     return this.http.post<RegisterResponse>(`${this.apiUrl}/register`, {
       name,
+      initialIncome,
       username,
       password
     });

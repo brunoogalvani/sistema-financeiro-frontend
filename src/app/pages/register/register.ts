@@ -16,21 +16,21 @@ export class Register {
   private router = inject(Router);
 
   name = '';
+  initialIncome: number | null = null;
   username = '';
   password = '';
   errorMessage = signal('');
   isLoading = signal(false);
-
-  private handleError(error: any, fallback: string) {
-    this.errorMessage.set(
-      error.error?.message || fallback
-    );
-  }
   
   register() {
+    if (this.initialIncome === null || this.initialIncome < 0) {
+      this.errorMessage.set('Informe uma renda inicial válida.');
+      return;
+    }
+
     this.isLoading.set(true);
 
-    this.auth.register(this.name, this.username, this.password)
+    this.auth.register(this.name, this.initialIncome, this.username, this.password)
       .pipe(
         switchMap(() => this.auth.login(this.username, this.password))
       )
