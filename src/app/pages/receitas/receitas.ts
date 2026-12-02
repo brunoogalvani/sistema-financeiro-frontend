@@ -18,7 +18,7 @@ export class Receitas implements OnInit {
   private receitasService = inject(ReceitasService);
 
   receitas = signal<any[]>([]);
-  loading = signal(false);
+  loading = signal(true);
 
   modalOpen = signal<'CREATE' | 'EDIT' | 'DELETE' | null>(null);
 

@@ -28,7 +28,7 @@ export class Dashboard implements OnInit {
 
   private router = inject(Router);
 
-  loading = signal(false);
+  loading = signal(true);
   error = signal(false);
 
   months = signal<string[]>([]);

@@ -48,9 +48,16 @@
             TOTAL DE DESPESAS DO MÊS
         </span>
 
-        <p class="mt-2 wrap-break-word text-2xl font-semibold sm:text-3xl">
-            {{ totalExpenses() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
-        </p>
+        @if (loading()) {
+            <p class="text-gray-300 mt-2 wrap-break-word text-2xl font-semibold sm:text-3xl">
+                Carregando...
+            </p>
+        } @else {
+            <p class="mt-2 wrap-break-word text-2xl font-semibold sm:text-3xl">
+                {{ totalExpenses() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+            </p>
+        }
+
     </div>
 
     <div class="hidden max-h-[60vh] overflow-auto rounded-xl lg:block scrollbar-gutter-stable">

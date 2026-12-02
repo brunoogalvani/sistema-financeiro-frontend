@@ -24,10 +24,16 @@
                 </span>
                 <i class="bi bi-wallet2 text-green-600 text-xl"></i>
             </div>
-
-            <p class="mt-2 wrap-break-word text-2xl font-semibold sm:text-3xl">
-                {{ totalReceitasAtivas() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
-            </p>
+            
+            @if (loading()) {
+                <p class="text-gray-300 mt-2 wrap-break-word text-2xl font-semibold sm:text-3xl">
+                    Carregando...
+                </p>
+            } @else {
+                <p class="mt-2 wrap-break-word text-2xl font-semibold sm:text-3xl">
+                    {{ totalReceitasAtivas() | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                </p>
+            }
         </div>
 
         <div class="min-w-0 rounded-2xl bg-gray-100 p-5 sm:p-6">
@@ -38,9 +44,15 @@
                 <i class="bi bi-graph-up-arrow text-blue-600 text-xl"></i>
             </div>
 
-            <p class="mt-2 wrap-break-word text-2xl font-semibold sm:text-3xl">
-                {{ quantidadeReceitasAtivas() }}
-            </p>
+            @if (loading()) {
+                <p class="text-gray-300 mt-2 wrap-break-word text-2xl font-semibold sm:text-3xl">
+                    Carregando...
+                </p>
+            } @else {
+                <p class="mt-2 wrap-break-word text-2xl font-semibold sm:text-3xl">
+                    {{ quantidadeReceitasAtivas() }}
+                </p>
+            }
         </div>
 
     </div>
