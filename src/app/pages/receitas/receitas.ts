@@ -16,7 +16,8 @@ registerLocaleData(localePt, 'pt-BR');
 export class Receitas implements OnInit {
 
   private receitasService = inject(ReceitasService);
-
+  
+  today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
   receitas = signal<any[]>([]);
   loading = signal(true);
 
@@ -31,12 +32,12 @@ export class Receitas implements OnInit {
 
   totalReceitasAtivas = computed(() =>
     this.receitas()
-      .filter(receita => receita.endDate === null)
+      .filter(receita => receita.endDate === null || receita.endDate >= this.today)
       .reduce((total, receita) => total + receita.amount, 0)
   );
 
   quantidadeReceitasAtivas = computed(() =>
-    this.receitas().filter(receita => receita.endDate === null).length
+    this.receitas().filter(receita => receita.endDate === null || receita.endDate >= this.today).length
   );
 
   ngOnInit(): void {

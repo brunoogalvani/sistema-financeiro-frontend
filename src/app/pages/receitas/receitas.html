@@ -109,13 +109,13 @@
                         </td>
 
                         <td class="p-4">
-                            @if (!receita.endDate) {
-                                <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-700">
-                                    Ativa
-                                </span>
-                            } @else {
+                            @if (receita.endDate && receita.endDate < today) {
                                 <span class="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600">
                                     Encerrada
+                                </span>
+                            } @else {
+                                <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-700">
+                                    Ativa
                                 </span>
                             }
                         </td>
