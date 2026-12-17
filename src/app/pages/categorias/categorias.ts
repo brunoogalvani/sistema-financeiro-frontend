@@ -13,7 +13,7 @@ export class Categorias {
 
   private categoryService = inject(CategoriasService);
   categories = signal<Category[]>([]);
-  modalOpen = signal(false);
+  modalOpen = signal<'CREATE' | 'EDIT' | 'DELETE' | null>(null);
   editingCategoryId = signal<string | null>(null);
 
   categoryName = '';
@@ -24,19 +24,24 @@ export class Categorias {
   openCreateModal() {
     this.editingCategoryId.set(null);
     this.categoryName = '';
-    this.modalOpen.set(true);
+    this.modalOpen.set('CREATE');
   }
   
   openEditModal(category: Category) {
     this.editingCategoryId.set(category.id);
     this.categoryName = category.name;
-    this.modalOpen.set(true);
+    this.modalOpen.set('EDIT');
+  }
+
+  openDeleteModal(categoryId: string) {
+    this.editingCategoryId.set(categoryId);
+    this.modalOpen.set('DELETE');
   }
   
   closeModal() {
     this.editingCategoryId.set(null);
     this.categoryName = '';
-    this.modalOpen.set(false);
+    this.modalOpen.set(null);
   }
 
   ngOnInit() {
@@ -92,15 +97,25 @@ export class Categorias {
     }
   }
 
-  deleteCategory(id: string) {
+  deleteCategory() {
+    this.buttonLoading.set(true);
+    
+    const id = this.editingCategoryId();
+
+    if (!id) return;
+
     this.categoryService.deleteCategory(id).subscribe({
       next: () => {
         this.categories.update(
           categories => categories.filter(category => category.id !== id)
         );
+        this.closeModal();
+        this.buttonLoading.set(false);
       },
       error: (error) => {
         console.log(error)
+        this.closeModal();
+        this.buttonLoading.set(false);
       }
     })
   }
