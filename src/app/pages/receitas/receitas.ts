@@ -19,7 +19,8 @@ export class Receitas implements OnInit {
   
   today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
   receitas = signal<any[]>([]);
-  loading = signal(true);
+  screenLoading = signal(true);
+  buttonLoading = signal(false);
 
   modalOpen = signal<'CREATE' | 'EDIT' | 'DELETE' | null>(null);
 
@@ -45,16 +46,16 @@ export class Receitas implements OnInit {
   }
 
   carregarReceitas(): void {
-    this.loading.set(true);
+    this.screenLoading.set(true);
 
     this.receitasService.getAllIncomes().subscribe({
       next: (response) => {
         this.receitas.set(response.data);
-        this.loading.set(false);
+        this.screenLoading.set(false);
       },
       error: (error) => {
         console.error('Erro ao carregar receitas:', error);
-        this.loading.set(false);
+        this.screenLoading.set(false);
       }
     });
   }
@@ -74,10 +75,13 @@ export class Receitas implements OnInit {
   }
 
   salvarReceita(): void {
+    this.buttonLoading.set(true);
+
     const valor = this.valor();
     const dataInicio = this.dataInicio();
 
     if (!this.isIncomeValid()) {
+      this.buttonLoading.set(false);
       return;
     }
 
@@ -92,8 +96,12 @@ export class Receitas implements OnInit {
         next: () => {
           this.carregarReceitas();
           this.closeModal();
+          this.buttonLoading.set(false);
         },
-        error: (error) => console.error('Erro ao editar receita:', error)
+        error: (error) => {
+          console.error('Erro ao editar receita:', error)
+          this.buttonLoading.set(false);
+        }
       });
 
     } else {
@@ -101,8 +109,12 @@ export class Receitas implements OnInit {
         next: () => {
           this.carregarReceitas();
           this.closeModal();
+          this.buttonLoading.set(false);
         },
-        error: (error) => console.error('Erro ao cadastrar receita:', error)
+        error: (error) => {
+          console.error('Erro ao cadastrar receita:', error)
+          this.buttonLoading.set(false);
+        }
       });
     }
   }
@@ -113,6 +125,8 @@ export class Receitas implements OnInit {
   }
 
   confirmDelete(): void {
+    this.buttonLoading.set(true);
+
     const id = this.receitaSelecionada();
 
     if (!id) {
@@ -123,8 +137,12 @@ export class Receitas implements OnInit {
       next: () => {
         this.carregarReceitas();
         this.closeModal();
+        this.buttonLoading.set(false);
       },
-      error: (error) => console.error('Erro ao excluir receita:', error)
+      error: (error) => {
+        console.error('Erro ao excluir receita:', error)
+        this.buttonLoading.set(false);
+      }
     });
   }
 

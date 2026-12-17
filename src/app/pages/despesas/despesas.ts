@@ -22,7 +22,8 @@ export class Despesas {
   expenses = signal<Expense[]>([]);
   categories = signal<Category[]>([]);
 
-  loading = signal(true);
+  screenLoading = signal(true);
+  buttonLoading = signal(false);
 
   modalOpen = signal<'CREATE' | 'EDIT' | 'DELETE' | null>(null);
   selectedExpense = signal<Expense | null>(null);
@@ -144,7 +145,7 @@ export class Despesas {
       },
       error: error => {
         console.log(error);
-        this.loading.set(false);
+        this.screenLoading.set(false);
       }
     });
   }
@@ -161,18 +162,18 @@ export class Despesas {
   }
 
   loadExpenses(month: string) {
-    this.loading.set(true);
+    this.screenLoading.set(true);
     this.expenses.set([]);
     this.selectedMonth.set(month);
 
     this.expenseService.getExpenses(month).subscribe({
       next: (response) => {
         this.expenses.set(response.data.reverse());
-        this.loading.set(false);
+        this.screenLoading.set(false);
       },
       error: (error) => {
         console.log(error);
-        this.loading.set(false);
+        this.screenLoading.set(false);
       }
     });
   }
@@ -200,6 +201,8 @@ export class Despesas {
   }
 
   createExpense() {
+    this.buttonLoading.set(true);
+
     if (!this.isExpenseValid()) {
       return;
     }
@@ -215,14 +218,16 @@ export class Despesas {
         next: () => {
           this.closeModal();
           this.loadAvailableMonths();
+          this.buttonLoading.set(false);
         },
         error: (error) => {
           console.log(error);
+          this.buttonLoading.set(false);
         }
       });
-
+      
     } else {
-
+      
       this.expenseService.createInstallment(
         this.expenseName,
         this.expensePrice,
@@ -233,9 +238,11 @@ export class Despesas {
         next: () => {
           this.closeModal();
           this.loadAvailableMonths();
+          this.buttonLoading.set(false);
         },
         error: (error) => {
           console.log(error);
+          this.buttonLoading.set(false);
         }
       });
 
@@ -243,24 +250,28 @@ export class Despesas {
   }
 
   editExpense() {
+    this.buttonLoading.set(true);
+    
     const expense = this.selectedExpense();
     const operationType = this.operationType();
-
+    
     if (!expense || !operationType || !this.expenseCategory) {
       return;
     }
-
+    
     if (operationType === 'SINGLE') {
       this.expenseService.editExpense(expense.id, this.expenseName, this.expensePrice, this.expenseCategory, this.expenseDate).subscribe({
         next: () => {
           this.closeModal();
           this.loadAvailableMonths();
+          this.buttonLoading.set(false);
         },
         error: (error) => {
           console.log(error);
+          this.buttonLoading.set(false);
         }
       })
-
+      
       return;
     }
     
@@ -272,9 +283,11 @@ export class Despesas {
       next: () => {
         this.closeModal();
         this.loadAvailableMonths();
+        this.buttonLoading.set(false);
       },
       error: (error) => {
         console.log(error);
+        this.buttonLoading.set(false);
       }
     })
   }
@@ -295,14 +308,18 @@ export class Despesas {
   }
 
   deleteExpense(id: string, operationType: 'SINGLE' | 'ALL_INSTALLMENTS') {
+      this.buttonLoading.set(true);
+
     if (operationType === 'SINGLE') {
       this.expenseService.deleteExpense(id).subscribe({
         next: () => {
           this.closeModal();
           this.loadAvailableMonths();
+          this.buttonLoading.set(false);
         },
         error: (error) => {
           console.log(error);
+          this.buttonLoading.set(false);
         }
       })
     } else {
@@ -310,9 +327,11 @@ export class Despesas {
         next: () => {
           this.closeModal();
           this.loadAvailableMonths();
+          this.buttonLoading.set(false);
         },
         error: (error) => {
           console.log(error);
+          this.buttonLoading.set(false);
         }
       })
     }

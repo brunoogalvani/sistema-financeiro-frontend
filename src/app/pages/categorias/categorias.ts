@@ -18,7 +18,8 @@ export class Categorias {
 
   categoryName = '';
 
-  loading = signal(true);
+  screenLoading = signal(true);
+  buttonLoading = signal(false);
 
   openCreateModal() {
     this.editingCategoryId.set(null);
@@ -42,16 +43,18 @@ export class Categorias {
     this.categoryService.getCategories().subscribe({
       next: (response) => {
         this.categories.set(response.data);
-        this.loading.set(false);
+        this.screenLoading.set(false);
       },
       error: (error) => {
         console.log(error);
-        this.loading.set(false);
+        this.screenLoading.set(false);
       }
     });
   }
 
   saveCategory() {
+    this.buttonLoading.set(true);
+
     const id = this.editingCategoryId();
 
     if (id) {
@@ -65,9 +68,11 @@ export class Categorias {
           );
 
           this.closeModal();
+          this.buttonLoading.set(false);
         },
         error: (error) => {
           console.log(error)
+          this.buttonLoading.set(false);
         }
       })
     } else {
@@ -77,9 +82,11 @@ export class Categorias {
           this.categories.update(categories => [...categories, response.data]);
 
           this.closeModal();
+          this.buttonLoading.set(false);
         },
         error: (error) => {
           console.log(error);
+          this.buttonLoading.set(false);
         }
       })
     }

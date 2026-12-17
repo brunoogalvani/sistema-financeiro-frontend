@@ -13,7 +13,7 @@
         </button>
     </div>
 
-    @if (loading()) {
+    @if (screenLoading()) {
 
         <div class="p-8 text-center text-gray-500">
             Carregando categorias...
@@ -100,13 +100,14 @@
                 </button>
 
                 <button
-                    class="w-full cursor-pointer rounded-xl bg-green-600 px-5 py-3 text-white duration-200 hover:bg-green-700 sm:w-auto"
+                    class="w-full cursor-pointer rounded-xl bg-green-600 px-5 py-3 text-white duration-200 hover:bg-green-700 disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed sm:w-auto"
+                    [disabled]="buttonLoading()"
                     (click)="saveCategory()"
                 >
                     @if (editingCategoryId()) {
-                        Editar
+                        {{ buttonLoading() ? 'Editando...' : 'Editar' }}
                     } @else {
-                        Salvar
+                        {{ buttonLoading() ? 'Salvando...' : 'Salvar' }}
                     }
                 </button>
             </div>
